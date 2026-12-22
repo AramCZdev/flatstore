@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:07:21Z",
+  "generated_at": "2026-12-22T15:46:51Z",
   "source": {
     "ostree_repo": "repo",
     "appstream_ref": "appstream/x86_64"
@@ -66,6 +66,7 @@
         }
       ],
       "featured": true,
+      "community": false,
       "featured_rank": null,
       "added": "2026-12-22",
       "updated": "2026-12-22",
@@ -150,6 +151,7 @@
         }
       ],
       "featured": true,
+      "community": false,
       "featured_rank": null,
       "added": "2026-12-21",
       "updated": "2026-12-21",
