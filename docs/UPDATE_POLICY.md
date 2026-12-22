@@ -1,65 +1,36 @@
 # App Update Policy
 
-This document describes the Flatstore update model.
+This document describes how updates to apps published in Flatstore are handled.
 
-## Goal
+## Current rule: every update requires a pull request
 
-An app that has already been reviewed and accepted into Flatstore should be able to publish routine updates **without a new manual pull request for every release**.
+All app updates — including routine version bumps, checksum changes, and metadata fixes — must go through a pull request and manual review, just like the initial submission.
 
-This is important for developer experience, but it must not weaken Flatstore's trust model.
+There is currently **no automatic publishing** and **no PR-free update channel** for any app, including apps maintained by their original developers.
 
-## What "no PR for every update" means
+## How to submit an update
 
-No PR required for:
-- version bumps
-- new release URLs/checksums for the same app
-- routine metadata updates (description/screenshots/release notes)
-- normal bugfix/security releases
+1. Update the manifest under `apps/<app-id>/<app-id>.yml` (new release URL, sha256, or metadata).
+2. Run `python3 scripts/validate_manifests.py apps` locally.
+3. Open a pull request describing what changed and fill in the pull request template, including AI usage disclosure.
+4. A maintainer reviews the diff, source origin, permissions, and metadata.
+5. After approval, a maintainer builds, signs, and publishes the updated app.
 
-Still requires review/approval:
-- first-time app submission
-- ownership/maintainer changes
-- major permission changes (`finish-args`)
-- switching to a different upstream source/repository
-- changes that affect trust, signing, or publishing policy
+No application is published automatically. A passing CI check is validation, not approval.
 
-## Recommended trust model
+## What reviewers check on updates
 
-### 1. Initial review (manual)
-- Developer/maintainer submits the app manifest.
-- Maintainer reviews source, license, permissions, and metadata.
-- App is added to Flatstore.
+- Source URLs and sha256 checksums are pinned and match the official upstream release.
+- `finish-args` permissions are unchanged, or any change is explained in plain language.
+- AppStream metadata (version, release date, description) is accurate.
+- No unrelated or unreviewed changes are mixed into the update.
 
-### 2. Authorized updates (no PR)
-After approval, the app's official maintainer can publish updates through a controlled channel, for example:
+## Security rationale
 
-- a GitHub App installation on the app's source repo
-- a signed release webhook
-- a maintainer-triggered workflow with stored app ownership mapping
+- Building executes commands from manifests, so unreviewed updates must not be built in privileged workflows.
+- Signing keys are never exposed to pull requests.
+- Requiring review for every change keeps the signed repository trustworthy and makes each published change auditable.
 
-The update job should:
-- fetch the new release/manifest from the trusted source
-- validate manifest/schema/checksums
-- diff permissions and metadata
-- auto-publish only if policy checks pass
-- require manual review if permissions changed or validation fails
+## Future changes
 
-## Security constraints
-
-- No untrusted PR may trigger publishing.
-- No signing key is exposed to unreviewed code.
-- Updates must be built in isolated environments.
-- Validation must run before publish.
-- The repository summary/commits are signed only by Flatstore's trusted signing step.
-
-## Why not auto-publish everything
-
-Automatic publishing without checks is dangerous. A compromised upstream release or a permission escalation should not silently become trusted in Flatstore.
-
-The safe compromise is:
-- **trusted maintainer + validated routine update = no PR**
-- **permission/trust change = review required**
-
-## Current status
-
-The automatic update channel (GitHub App/webhook) is not implemented yet. For now, maintainers publish reviewed updates manually using the build/sign scripts.
+If Flatstore later introduces an authorized-maintainer update channel that does not require a PR for routine releases, this policy will be updated first and the trust controls will be documented here. Until then, the PR requirement applies to all updates.

@@ -52,6 +52,7 @@ The website uses no accounts, advertising trackers, or analytics cookies. Read t
 ## Documentation
 
 - [Install guide](docs/INSTALL.md)
+- [Submitting an app](docs/SUBMITTING_APPS.md)
 - [Contributing & AI policy](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [App update policy](docs/UPDATE_POLICY.md)

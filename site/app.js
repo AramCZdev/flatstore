@@ -45,6 +45,51 @@ function categoryBadges(app) {
     .join(" ");
 }
 
+const OARS_LABELS = {
+  "violence-cartoon": "Cartoon violence",
+  "violence-fantasy": "Fantasy violence",
+  "violence-bloodshed": "Bloodshed",
+  "violence-realistic": "Realistic violence",
+  "violence-intense-depiction": "Intense violence",
+  "language-profanity": "Profanity",
+  "language-humor": "Crude humor",
+  "language-inappropriate": "Inappropriate language",
+  "social-chat": "Chat / user interaction",
+  "social-audio": "Voice chat",
+  "social-location": "Location sharing",
+  "social-contacts": "Contact list access",
+  "money-purchasing": "In-app purchases",
+  "money-gambling": "Gambling",
+  "alcohol-use": "Alcohol use",
+  "tobacco-use": "Tobacco use",
+  "drugs-use": "Drug use",
+  "sex-explicit": "Explicit sexual content",
+  "sex-nudity": "Nudity",
+  "self-harm": "Self-harm",
+  "fear": "Scary content",
+  "despicable-humor": "Despicable humor",
+};
+
+const OARS_LEVELS = ["none", "mild", "moderate", "intense"];
+
+function oarsEntries(app) {
+  return Object.entries(app.content_rating || {})
+    .filter(([key]) => key in OARS_LABELS)
+    .map(([key, value]) => [OARS_LABELS[key], String(value).toLowerCase()]);
+}
+
+function ageBadge(app) {
+  const present = oarsEntries(app).filter(([, level]) => level !== "none" && OARS_LEVELS.includes(level));
+  if (!present.length) {
+    return '<span class="badge muted-badge">Age not specified</span>';
+  }
+  const highest = present.reduce(
+    (max, [, level]) => Math.max(max, OARS_LEVELS.indexOf(level)),
+    0
+  );
+  return `<span class="badge">OARS: ${OARS_LEVELS[highest]} content</span>`;
+}
+
 function appCard(app, extraBadge = "") {
   return `
     <button class="app-card" type="button" data-app-id="${escapeHtml(app.id)}">
@@ -52,6 +97,7 @@ function appCard(app, extraBadge = "") {
       <div>
         <h3>${escapeHtml(app.name)}</h3>
         <p>${escapeHtml(app.summary)}</p>
+        ${ageBadge(app)}
         ${extraBadge}
         ${categoryBadges(app)}
       </div>
@@ -228,14 +274,24 @@ function screenshotSection(app) {
 }
 
 function contentRatingSection(app) {
-  const entries = Object.entries(app.content_rating || {});
-  if (!entries.length) return "";
+  const entries = oarsEntries(app);
+  if (!entries.length) {
+    return `
+      <div class="detail-section">
+        <h3>Age suitability</h3>
+        <p class="muted">Not specified in the app's OARS metadata. No age suitability information was provided by the publisher.</p>
+      </div>
+    `;
+  }
   return `
     <div class="detail-section">
-      <h3>Content rating</h3>
-      <p>${entries
-        .map(([key, value]) => `${escapeHtml(key.replaceAll("-", " "))}: <strong>${escapeHtml(value)}</strong>`)
-        .join(" · ")}</p>
+      <h3>Age suitability</h3>
+      <p class="muted">Based on the app's OARS content descriptors. Flatstore does not assign numeric age limits.</p>
+      <ul>
+        ${entries
+          .map(([label, level]) => `<li>${escapeHtml(label)}: <strong>${escapeHtml(level)}</strong></li>`)
+          .join("")}
+      </ul>
     </div>
   `;
 }
@@ -275,11 +331,11 @@ function openAppById(appId) {
       <div>${app.description_html || "No description provided."}</div>
     </div>
 
+    ${contentRatingSection(app)}
     ${permissionSection(app)}
     ${linkList(app.urls)}
     ${screenshotSection(app)}
     ${releaseSection(app)}
-    ${contentRatingSection(app)}
 
     <div class="detail-section">
       <h3>AppStream / appdata XML</h3>

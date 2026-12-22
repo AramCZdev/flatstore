@@ -9,6 +9,8 @@ Thank you for helping build Flatstore. Flatstore is an independent Flatpak repos
 
 ## How to propose an app
 
+For a complete walkthrough — app ID rules, manifest example, desktop/AppStream metadata, OARS age suitability, and validation — see [`docs/SUBMITTING_APPS.md`](docs/SUBMITTING_APPS.md).
+
 1. Fork the repository and create a branch.
 2. Add your manifest under `apps/<app-id>/<app-id>.yml` (or `.yaml`/`.json`).
    - The folder name and filename must match the Flatpak app ID (reverse-DNS, e.g. `com.example.App`).

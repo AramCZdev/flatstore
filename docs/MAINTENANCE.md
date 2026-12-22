@@ -87,7 +87,7 @@ flatpak --user remote-ls flatstore-local
 
 Users then run `flatpak update`.
 
-See `docs/UPDATE_POLICY.md` for the authorized-maintainer update policy: after an app is initially reviewed and trusted, routine updates should not require a new PR for every release, while permission/trust changes still require review.
+See `docs/UPDATE_POLICY.md`: every update, including routine version bumps, currently requires a pull request and manual review before publishing.
 
 ## Cloudflare hosting
 

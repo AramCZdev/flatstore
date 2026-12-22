@@ -1,12 +1,13 @@
 ## Summary
 
-Describe what this PR changes.
+Describe what this PR changes (new app or update — updates also require a PR and review; see [Submitting an app](../docs/SUBMITTING_APPS.md)).
 
 ## App/manifest checklist (if applicable)
 
 - [ ] Manifest path: `apps/<app-id>/<app-id>.yml`
 - [ ] App ID is reverse-DNS and filename matches
 - [ ] Sources are pinned (URLs + checksums) where applicable
+- [ ] AppStream metadata includes license and OARS age suitability descriptors
 - [ ] I ran `python3 scripts/validate_manifests.py apps` locally
 
 ## Permission transparency
