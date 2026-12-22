@@ -2,6 +2,10 @@
 
 Describe what this PR changes (new app or update — updates also require a PR and review; see [Submitting an app](../docs/SUBMITTING_APPS.md)).
 
+
+<!-- Check [ ] with [X] -->
+
+
 ## App/manifest checklist (if applicable)
 
 - [ ] Manifest path: `apps/<app-id>/<app-id>.yml`
@@ -20,9 +24,21 @@ List `finish-args` / permissions in plain language:
 
 ## AI usage disclosure (required)
 
-- **AI used:** Yes / No
+- **AI used:**
+<!-- Please only select one -->
+    - [ ] Yes
+    - [ ] No
+
+<!-- Please do not answer the questions if you selected no -->
 - **Model/tool:** (e.g. Big Pickle (opencode), GPT-4o, Claude, etc.)
 - **What AI was used for:** 
 - **What I personally reviewed/verified:** 
 
 I confirm this submission is **not fully AI-generated** and I understand and take responsibility for the changes.
+
+## Developer Identity
+
+<!-- Please only select one here -->
+- [ ] I am the owner/maintainer of this app
+- [ ] I am a contributor that got permission/the licence allowed me to redistribute
+

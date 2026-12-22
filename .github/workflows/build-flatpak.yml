@@ -53,7 +53,7 @@ jobs:
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
       - name: Validate reviewed manifests
-        run: python3 scripts/validate_manifests.py apps
+        run: python3 scripts/validate_manifests.py "${{ steps.manifest.outputs.path }}"
 
       - name: Build app into OSTree repository
         run: ./scripts/build-app.sh "${{ steps.manifest.outputs.path }}"
