@@ -28,7 +28,7 @@ set -euo pipefail
 KEY_ID="${1:-}"
 REPO_DIR="${REPO_DIR:-repo}"
 TITLE="${TITLE:-Flatstore}"
-HOMEPAGE="${HOMEPAGE:-https://flatstore.aramcz.is-a.dev}"
+HOMEPAGE="${HOMEPAGE:-https://flatstore.onrender.com}"
 COMMENT="${COMMENT:-Independent Flatpak repository by Purple Controller / AramCZ}"
 BRANCH="${BRANCH:-stable}"
 

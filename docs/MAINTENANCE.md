@@ -87,15 +87,17 @@ flatpak --user remote-ls flatstore-local
 
 Users then run `flatpak update`.
 
+## Remote build with GitHub Actions
+
+After a reviewed app PR has merged to `main`, open **Actions → Build Flatpak artifact → Run workflow**, enter the app ID, and start the workflow. It only runs from `main`, builds the selected manifest, and uploads an unsigned `repo/` artifact for seven days. Download and inspect that artifact before signing or publishing it; the workflow never receives a signing key and never deploys anything.
+
+The workflow uses GitHub's standard Ubuntu runner (4 CPUs, 16 GB RAM, 14 GB SSD) and builds with four jobs. Large builds such as Chromium may exceed the runner's storage or resource limits. If you have a larger GitHub runner configured, change `runs-on` in `.github/workflows/build-flatpak.yml` to that runner's label.
+
 See `docs/UPDATE_POLICY.md`: every update, including routine version bumps, currently requires a pull request and manual review before publishing.
 
-## Cloudflare hosting
+## Hosting
 
-Because Flatstore is a static OSTree repo, it fits static hosting well:
-- **Cloudflare R2** can store the `repo/` objects and static files.
-- **Cloudflare Workers** (or Pages) can serve them at `flatstore.aramcz.is-a.dev` with correct headers/caching.
-
-Important: the Worker must serve files as static bytes (no execution). Keep signing local/trusted; only upload signed repo contents.
+Render hosts the public website from `site/`. It does not host the signed OSTree repository under `repo/`; that needs a separate static host. Keep signing local and upload only signed repository contents. See [HOSTING_RENDER.md](HOSTING_RENDER.md).
 
 ## What not to do
 

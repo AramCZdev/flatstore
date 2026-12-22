@@ -311,11 +311,12 @@ def parse_component(component: ET.Element, repo_dir: Path, site_dir: Path) -> di
 
 
 def load_apps_meta(site_dir: Path) -> dict:
-    """Read curated per-app metadata (featured, added/updated dates, notes).
+    """Read curated per-app metadata (featured/community flags and notes).
 
-    This is small, human-edited data. Keeping it separate from AppStream means
-    we can mark apps as featured or record when they were added to Flatstore
-    without pretending the info came from the upstream app itself.
+    This is small, human-edited data. Keeping it separate from AppStream lets
+    maintainers set presentation flags without pretending those flags came
+    from the upstream app. Release dates come from AppStream metadata, not
+    this curated file.
     """
     path = site_dir / "apps-meta.json"
     if not path.exists():

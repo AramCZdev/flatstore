@@ -20,6 +20,10 @@ const catalogError = document.getElementById("catalog-error");
 const dialog = document.getElementById("app-dialog");
 const dialogContent = document.getElementById("dialog-content");
 const closeDialogButton = document.getElementById("close-dialog");
+const installDialog = document.getElementById("install-dialog");
+const installDialogContent = document.getElementById("install-dialog-content");
+const closeInstallDialogButton = document.getElementById("close-install-dialog");
+const REPO_FILE_URL = "https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -353,6 +357,10 @@ function openAppById(appId) {
       </div>
     </div>
 
+    <div class="detail-section">
+      <button class="install-button" id="show-install-instructions" type="button">Install ${escapeHtml(app.name)}</button>
+    </div>
+
     <div class="detail-meta">
       <span><strong>ID:</strong> <code>${escapeHtml(app.id)}</code></span>
       <span><strong>Developer:</strong> ${escapeHtml(app.developer || "Unknown")}</span>
@@ -361,11 +369,6 @@ function openAppById(appId) {
     </div>
 
     <p>${categoryBadges(app)} ${app.featured ? '<span class="badge">Featured</span>' : ""}</p>
-
-    <div class="detail-section">
-      <h3>Install</h3>
-      <pre><code>flatpak install flatstore ${escapeHtml(installRef)}</code></pre>
-    </div>
 
     <div class="detail-section">
       <h3>Description</h3>
@@ -388,6 +391,10 @@ function openAppById(appId) {
     </div>
   `;
 
+  document.getElementById("show-install-instructions").addEventListener("click", () => {
+    openInstallInstructions(app, installRef);
+  });
+
   dialog.showModal();
 
   fetch(app.metadata)
@@ -405,9 +412,24 @@ function openAppById(appId) {
     });
 }
 
+function openInstallInstructions(app, installRef) {
+  installDialogContent.innerHTML = `
+    <h2 id="install-dialog-title">Install ${escapeHtml(app.name)}</h2>
+    <p>First add the Flatstore repository to Flatpak:</p>
+    <pre><code>flatpak remote-add --if-not-exists flatstore ${escapeHtml(REPO_FILE_URL)}</code></pre>
+    <p>Then install this app:</p>
+    <pre><code>flatpak install flatstore ${escapeHtml(installRef)}</code></pre>
+  `;
+  installDialog.showModal();
+}
+
 closeDialogButton.addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
+});
+closeInstallDialogButton.addEventListener("click", () => installDialog.close());
+installDialog.addEventListener("click", (event) => {
+  if (event.target === installDialog) installDialog.close();
 });
 
 searchInput.addEventListener("input", (event) => {

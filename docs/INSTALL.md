@@ -33,7 +33,7 @@ flatpak install flatstore com.purplecontroller.helljump
 flatpak install flatstore ai.isan.aramgpt
 ```
 
-Or browse the catalog at `https://flatstore.aramcz.is-a.dev/` and copy the install command from an app's details.
+Or browse the catalog at `https://flatstore.onrender.com/` and copy the install command from an app's details.
 
 Run an installed app:
 

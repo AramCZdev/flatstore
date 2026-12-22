@@ -93,8 +93,7 @@
         <h2>Add the repository</h2>
         <p>Use the standard Flatpak CLI. No custom client is required.</p>
       </div>
-      <pre><code>flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
-flatpak install flatstore com.purplecontroller.helljump</code></pre>
+      <pre><code>flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo</pre>
     </section>
 
     <section id="docs">
@@ -124,6 +123,13 @@ flatpak install flatstore com.purplecontroller.helljump</code></pre>
     <div class="dialog-inner">
       <button id="close-dialog" class="close-button" type="button" aria-label="Close app details">×</button>
       <div id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="install-dialog" aria-labelledby="install-dialog-title">
+    <div class="dialog-inner">
+      <button id="close-install-dialog" class="close-button" type="button" aria-label="Close install instructions">×</button>
+      <div id="install-dialog-content"></div>
     </div>
   </dialog>
 </body>

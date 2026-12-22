@@ -24,7 +24,7 @@
     <section class="hero">
       <h1>Privacy Policy</h1>
       <p><strong>Last updated:</strong> 2026-12-22</p>
-      <p>Flatstore is an independent Flatpak repository and a simple static website. We aim to collect as little data as possible.</p>
+      <p>Flatstore is an independent Flatpak repository and a static website hosted on Render. We aim to collect as little data as possible.</p>
     </section>
 
     <section>
@@ -35,20 +35,19 @@
 
     <section>
       <h2>Download counts</h2>
-      <p>Flatstore may show "Most Downloaded" or download counts. If enabled, these counts are intended to be <strong>aggregated totals</strong> (for example, how many times an app's objects or install metadata were requested), not personal profiles.</p>
-      <p>Counts shown as 0 or "Not counted" mean counting is unavailable or not yet configured for that app.</p>
-      <p>If we later use server logs to estimate counts, we will only use them to produce aggregate numbers and to operate/secure the service. We will not sell this data.</p>
+      <p>Flatstore does not currently collect or display per-app download request counts. Counts shown as "Not counted" mean no count is available.</p>
+      <p>If aggregate request counting is added later, the intended statistic will be a total number of requests, with no account, cookie, IP address, or user agent stored as part of the count. The count would not identify individual people.</p>
     </section>
 
     <section>
       <h2>Hosting and logs</h2>
-      <p>When hosted, Flatstore may be served through Cloudflare (R2/Workers/Pages) or another static host. Like most web services, that infrastructure may process technical request data such as IP address, user agent, requested URL, and timestamp in server logs for delivery, abuse prevention, and reliability.</p>
-      <p>Flatstore does not control all logging behavior of third-party hosting providers. Please also review the provider's policies when the public site is live.</p>
+      <p>The website is hosted as a Render Static Site. Render's documentation says it does not emit logs for static sites. Render may still process technical data needed to deliver website requests; see <a href="https://render.com/privacy">Render's privacy policy</a> for its handling of that data.</p>
+      <p>The Flatpak repository may be hosted separately. Its hosting provider may process technical request data when Flatpak clients request repository metadata or app files. Flatstore does not currently turn those requests into per-app download counts.</p>
     </section>
 
     <section>
       <h2>Flatpak client requests</h2>
-      <p>When you add Flatstore to Flatpak, the Flatpak client downloads repository metadata and app objects (for example <code>summary.idx</code>, <code>.commitmeta</code>, and object files). These requests are normal for any Flatpak repository and are needed to install and update apps.</p>
+      <p>When you add Flatstore to Flatpak, the Flatpak client requests repository metadata and app objects (for example <code>summary.idx</code>, <code>.commitmeta</code>, and object files). These requests are needed to install and update apps. Flatstore does not currently record them as individual or aggregate download counts.</p>
     </section>
 
     <section>

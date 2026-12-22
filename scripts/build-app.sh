@@ -22,6 +22,7 @@ REPO_DIR="${REPO_DIR:-repo}"
 BUILD_DIR="${BUILD_DIR:-build-dir}"
 STATE_DIR="${STATE_DIR:-.flatpak-builder}"
 BRANCH="${BRANCH:-stable}"
+BUILDER_JOBS="${FLATPAK_BUILDER_JOBS:-}"
 
 if [ ! -f "$MANIFEST" ]; then
   echo "Manifest not found: $MANIFEST" >&2
@@ -32,6 +33,13 @@ echo "==> Building manifest: $MANIFEST"
 echo "==> OSTree repo:       $REPO_DIR"
 echo "==> Build dir:         $BUILD_DIR"
 echo "==> Branch:            $BRANCH"
+if [ -n "$BUILDER_JOBS" ]; then
+  if ! [[ "$BUILDER_JOBS" =~ ^[1-9][0-9]*$ ]]; then
+    echo "FLATPAK_BUILDER_JOBS must be a positive integer" >&2
+    exit 2
+  fi
+  echo "==> Build jobs:        $BUILDER_JOBS"
+fi
 echo
 echo "NOTE: This executes build commands from the manifest."
 echo "      Only build manifests you have reviewed."
@@ -51,15 +59,20 @@ fi
 # --repo: export the built app as an OSTree commit into this repo
 # --default-branch: branch name inside the repo (stable is conventional)
 # --ccache: speeds up rebuilds when compilation happens (harmless otherwise)
-flatpak-builder \
-  --force-clean \
-  --ccache \
-  --install-deps-from=flathub \
-  --repo="$REPO_DIR" \
-  --state-dir="$STATE_DIR" \
-  --default-branch="$BRANCH" \
-  "$BUILD_DIR" \
-  "$MANIFEST"
+BUILDER_ARGS=(
+  --force-clean
+  --ccache
+  --install-deps-from=flathub
+  --repo="$REPO_DIR"
+  --state-dir="$STATE_DIR"
+  --default-branch="$BRANCH"
+)
+if [ -n "$BUILDER_JOBS" ]; then
+  BUILDER_ARGS+=("--jobs=$BUILDER_JOBS")
+fi
+BUILDER_ARGS+=("$BUILD_DIR" "$MANIFEST")
+
+flatpak-builder "${BUILDER_ARGS[@]}"
 
 echo
 echo "Build/export complete. Next steps:"
