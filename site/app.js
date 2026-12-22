@@ -331,13 +331,8 @@ function contentRatingSection(app) {
   return `
     <div class="detail-section">
       <h3>Age suitability</h3>
-      <p><strong>Age ${escapeHtml(info.age)}</strong>${info.severity && info.severity !== "none" ? ` <span class="muted">(OARS: ${escapeHtml(info.severity)} content)</span>` : ""}</p>
+      <p><strong>Age ${escapeHtml(info.age)}</strong></p>
       <p class="muted">Estimated from the app's OARS content descriptors, not an official publisher age rating.</p>
-      <ul>
-        ${entries
-          .map(([label, level]) => `<li>${escapeHtml(label)}: <strong>${escapeHtml(level)}</strong></li>`)
-          .join("")}
-      </ul>
     </div>
   `;
 }
