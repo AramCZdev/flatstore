@@ -11,6 +11,10 @@ gpg/
 *.asc.private
 *.key
 
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+
 # OS/editor noise
 .DS_Store
 Thumbs.db
