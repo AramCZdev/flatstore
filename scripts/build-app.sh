@@ -67,6 +67,10 @@ BUILDER_ARGS=(
   --state-dir="$STATE_DIR"
   --default-branch="$BRANCH"
 )
+if [ "${FLATPAK_BUILDER_USER_INSTALL:-0}" = "1" ]; then
+  # GitHub-hosted runners cannot deploy Flatpak runtimes to the system install.
+  BUILDER_ARGS+=(--user)
+fi
 if [ -n "$BUILDER_JOBS" ]; then
   BUILDER_ARGS+=("--jobs=$BUILDER_JOBS")
 fi

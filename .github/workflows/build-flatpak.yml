@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 360
     env:
       FLATPAK_BUILDER_JOBS: "4"
+      FLATPAK_BUILDER_USER_INSTALL: "1"
     steps:
       - name: Check out reviewed main branch
         uses: actions/checkout@v4
@@ -50,7 +51,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder ostree ccache
-          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
       - name: Validate reviewed manifests
         run: python3 scripts/validate_manifests.py "${{ steps.manifest.outputs.path }}"
