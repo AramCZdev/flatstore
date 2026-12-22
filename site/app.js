@@ -129,14 +129,7 @@ function ageBadge(app) {
   if (!info.known) {
     return '<span class="badge muted-badge">Age not specified</span>';
   }
-  const badges = [`<span class="badge age-badge">Age ${escapeHtml(info.age)}</span>`];
-  const entries = oarsEntries(app);
-  entries.forEach(([label, level]) => {
-    if (level !== "none") {
-      badges.push(`<span class="badge">${escapeHtml(level)} ${escapeHtml(label)}</span>`);
-    }
-  });
-  return badges.join(" ");
+  return `<span class="badge age-badge">Age ${escapeHtml(info.age)}</span>`;
 }
 
 function appCard(app, extraBadge = "") {
