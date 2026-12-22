@@ -2,7 +2,7 @@
 
 **Flatstore** is an independent Flatpak repository. Add it with the standard `flatpak` CLI and install apps from it — no custom client or package manager required.
 
-- **Repository URL:** `https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo`
+- **Repository URL:** `https://flatstore.onrender.com/flatstore.flatpakrepo`
 - **Website:** `https://flatstore.onrender.com/`
 
 ## Install
