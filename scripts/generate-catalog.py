@@ -295,6 +295,7 @@ def parse_component(component: ET.Element, repo_dir: Path, site_dir: Path) -> di
         "bundle": bundle,
         "permissions": load_permissions(app_id),
         "featured": False,
+        "community": False,
         "featured_rank": None,
     }
 
@@ -369,6 +370,7 @@ def main() -> int:
         app_meta = meta_apps.get(app["id"], {}) if isinstance(meta_apps, dict) else {}
 
         app["featured"] = bool(app_meta.get("featured", False))
+        app["community"] = bool(app_meta.get("community", False))
         app["added"] = str(app_meta.get("added", ""))
         app["updated"] = str(app_meta.get("updated", ""))
 

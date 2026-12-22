@@ -130,9 +130,12 @@ function ageBadge(app) {
     return '<span class="badge muted-badge">Age not specified</span>';
   }
   const badges = [`<span class="badge age-badge">Age ${escapeHtml(info.age)}</span>`];
-  if (info.severity && info.severity !== "none") {
-    badges.push(`<span class="badge">OARS: ${escapeHtml(info.severity)} content</span>`);
-  }
+  const entries = oarsEntries(app);
+  entries.forEach(([label, level]) => {
+    if (level !== "none") {
+      badges.push(`<span class="badge">${escapeHtml(level)} ${escapeHtml(label)}</span>`);
+    }
+  });
   return badges.join(" ");
 }
 
@@ -144,6 +147,7 @@ function appCard(app, extraBadge = "") {
         <h3>${escapeHtml(app.name)}</h3>
         <p>${escapeHtml(app.summary)}</p>
         ${ageBadge(app)}
+        ${app.community ? '<span class="badge community-badge">Community maintained</span>' : ""}
         ${extraBadge}
         ${categoryBadges(app)}
       </div>

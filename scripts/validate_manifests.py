@@ -190,6 +190,8 @@ def validate_site_data_file(path: Path) -> list[str]:
                         errors.append(f"{path}: apps.{app_id}.{key} must be a string (YYYY-MM-DD)")
                 if "featured" in meta and not isinstance(meta["featured"], bool):
                     errors.append(f"{path}: apps.{app_id}.featured must be true/false")
+                if "community" in meta and not isinstance(meta["community"], bool):
+                    errors.append(f"{path}: apps.{app_id}.community must be true/false")
 
     if path.name == "stats.json":
         if not isinstance(data, dict):
