@@ -78,16 +78,62 @@ function oarsEntries(app) {
     .map(([key, value]) => [OARS_LABELS[key], String(value).toLowerCase()]);
 }
 
-function ageBadge(app) {
-  const present = oarsEntries(app).filter(([, level]) => level !== "none" && OARS_LEVELS.includes(level));
-  if (!present.length) {
-    return '<span class="badge muted-badge">Age not specified</span>';
+const OARS_ADULT_ATTRIBUTES = new Set([
+  "sex-explicit",
+  "sex-nudity",
+  "violence-realistic",
+  "violence-bloodshed",
+  "self-harm",
+  "drugs-use",
+  "tobacco-use",
+  "alcohol-use",
+  "money-gambling",
+]);
+
+// Estimate an age band from OARS 1.1 content descriptors.
+// Flatstore does not invent a rating when the publisher provides no OARS data.
+function ageFromOars(app) {
+  const rawEntries = Object.entries(app.content_rating || {})
+    .filter(([, value]) => typeof value === "string")
+    .map(([key, value]) => [key, value.toLowerCase()]);
+
+  if (!rawEntries.length) {
+    return { age: "Age not specified", severity: "", known: false };
   }
+
+  const present = rawEntries.filter(([, level]) => level !== "none" && OARS_LEVELS.includes(level));
   const highest = present.reduce(
     (max, [, level]) => Math.max(max, OARS_LEVELS.indexOf(level)),
     0
   );
-  return `<span class="badge">OARS: ${OARS_LEVELS[highest]} content</span>`;
+  const severity = OARS_LEVELS[highest];
+
+  let age;
+  if (severity === "intense") {
+    age = rawEntries.some(([key, level]) => level === "intense" && OARS_ADULT_ATTRIBUTES.has(key))
+      ? "18+"
+      : "16+";
+  } else if (severity === "moderate") {
+    age = "12+";
+  } else if (severity === "mild") {
+    age = "7+";
+  } else {
+    age = "All ages";
+  }
+
+  return { age, severity, known: true };
+}
+
+function ageBadge(app) {
+  const info = ageFromOars(app);
+  if (!info.known) {
+    return '<span class="badge muted-badge">Age not specified</span>';
+  }
+  const badges = [`<span class="badge age-badge">Age ${escapeHtml(info.age)}</span>`];
+  if (info.severity && info.severity !== "none") {
+    badges.push(`<span class="badge">OARS: ${escapeHtml(info.severity)} content</span>`);
+  }
+  return badges.join(" ");
 }
 
 function appCard(app, extraBadge = "") {
@@ -274,19 +320,22 @@ function screenshotSection(app) {
 }
 
 function contentRatingSection(app) {
+  const info = ageFromOars(app);
   const entries = oarsEntries(app);
-  if (!entries.length) {
+  if (!info.known || !entries.length) {
     return `
       <div class="detail-section">
         <h3>Age suitability</h3>
-        <p class="muted">Not specified in the app's OARS metadata. No age suitability information was provided by the publisher.</p>
+        <p><strong>Age not specified</strong></p>
+        <p class="muted">The publisher did not provide OARS content descriptors for this app, so no age guidance can be estimated.</p>
       </div>
     `;
   }
   return `
     <div class="detail-section">
       <h3>Age suitability</h3>
-      <p class="muted">Based on the app's OARS content descriptors. Flatstore does not assign numeric age limits.</p>
+      <p><strong>Age ${escapeHtml(info.age)}</strong>${info.severity && info.severity !== "none" ? ` <span class="muted">(OARS: ${escapeHtml(info.severity)} content)</span>` : ""}</p>
+      <p class="muted">Estimated from the app's OARS content descriptors, not an official publisher age rating.</p>
       <ul>
         ${entries
           .map(([label, level]) => `<li>${escapeHtml(label)}: <strong>${escapeHtml(level)}</strong></li>`)

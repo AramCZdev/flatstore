@@ -156,7 +156,17 @@ AppStream metadata produces the listing on the Flatstore website: name, summary,
 </component>
 ```
 
-**Age suitability:** Flatstore displays age suitability from the app's OARS 1.1 `<content_rating>` descriptors. Include the relevant `<content_attribute>` entries honestly (levels: `none`, `mild`, `moderate`, `intense`). Flatstore does not invent numeric age limits; apps without OARS descriptors are shown as "Age not specified".
+**Age suitability:** Flatstore estimates an age guidance label from the app's OARS 1.1 `<content_rating>` descriptors and shows the content levels alongside it. Include the relevant `<content_attribute>` entries honestly (levels: `none`, `mild`, `moderate`, `intense`). The mapping is:
+
+| Highest OARS level | Shown age |
+| --- | --- |
+| No descriptors | Age not specified |
+| All `none` | All ages |
+| `mild` | 7+ |
+| `moderate` | 12+ |
+| `intense` | 16+ (18+ for adult-oriented descriptors such as explicit sexual content, realistic violence, self-harm, or drugs) |
+
+This is an OARS-derived estimate, not an official publisher age rating; apps without OARS descriptors are shown as "Age not specified".
 
 Validate your metadata:
 

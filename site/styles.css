@@ -295,6 +295,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 }
 
 .muted-badge { background: var(--line); color: var(--text); }
+.age-badge { background: var(--accent); color: #fff; }
 
 .footer-inner {
   display: flex;
