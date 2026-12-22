@@ -184,9 +184,19 @@ def load_permissions(app_id: str) -> list[dict[str, str]]:
     if not isinstance(flags, list):
         return []
 
+    PERMISSION_PREFIXES = (
+        "--filesystem=", "--device=", "--socket=", "--share=", "--system-talk-name=",
+        "--talk-name=", "--own-name=", "--name=", "--persist=", "--allow=", "--filesystem",
+        "--device", "--socket", "--share",
+    )
+    permission_flags = [
+        flag for flag in flags
+        if any(str(flag).startswith(prefix) for prefix in PERMISSION_PREFIXES)
+    ]
+
     return [
         {"flag": str(flag), "description": describe_permission(str(flag))}
-        for flag in flags
+        for flag in permission_flags
     ]
 
 
