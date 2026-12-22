@@ -1,0 +1,71 @@
+# Contributing to Flatstore
+
+Thank you for helping build Flatstore. Flatstore is an independent Flatpak repository focused on reliability, transparency, and safe review.
+
+## What kinds of submissions are welcome
+
+- **Official apps** maintained by their original developers.
+- **Community-maintained Flatpak packages** (accepted only after manual review; not enabled for automatic publishing in v0.1).
+
+## How to propose an app (current v0.1 process)
+
+1. Fork the repository and create a branch.
+2. Add your manifest under `apps/<app-id>/<app-id>.yml` (or `.yaml`/`.json`).
+   - The folder name and filename must match the Flatpak app ID (reverse-DNS, e.g. `com.example.App`).
+3. Run validation locally:
+
+   ```bash
+   python3 scripts/validate_manifests.py apps
+   ```
+
+4. Open a pull request and fill in the template (include permission notes and AI disclosure).
+
+A maintainer will review the manifest. **No application is published automatically.**
+
+## Manifest requirements
+
+- Valid YAML/JSON syntax.
+- Required fields: `app-id` (or legacy `id`), `runtime`, `runtime-version`, `sdk`, `command`, `modules`.
+- Valid reverse-DNS app ID.
+- Filename matches the app ID.
+- No duplicate app IDs.
+- Sources must be pinned and verifiable (use stable URLs and checksums where applicable).
+
+## Permission transparency (required)
+
+In your PR description, list the app's `finish-args` permissions in plain language. Be honest and specific.
+
+Use clear wording such as:
+
+> "This application has access to parts of your system beyond the standard Flatpak sandbox."
+
+Do **not** hide or downplay permissions. Requesting extra permissions does not automatically mean an app is malicious, but users must be informed.
+
+## AI usage policy (required)
+
+We allow AI-assisted work, but we require transparency and human responsibility.
+
+**You must disclose AI usage in your pull request.** Include:
+- whether AI was used (yes/no)
+- which model/tool was used (e.g. "ChatGPT GPT-4o", "Claude 3.5 Sonnet", "Big Pickle (opencode)") 
+- what it was used for (e.g. "drafted manifest", "helped debug YAML", "wrote description text")
+- what you personally reviewed and verified
+
+**Rules:**
+- **Fully AI-generated apps are not allowed.** You may not submit an app/manifest/package you did not understand, review, and test yourself.
+- The submitter is responsible for the correctness, licensing, and security of the submission.
+- Do not paste AI output you cannot explain.
+- Maintainers may ask you to explain any part of your submission; inability to explain it is grounds for rejection.
+
+A submission that hides AI usage or appears fully AI-generated will be rejected.
+
+## Review and publishing
+
+- CI runs **validation only** (no builds, no secrets). It checks manifest structure.
+- Maintainers review source origin, permissions, licensing/metadata, and safety.
+- Building and signing are done by maintainers in a controlled environment.
+- Repository signing keys are never exposed to PRs.
+
+## Code of conduct / communication
+
+Be respectful, be clear, and prefer evidence over assumptions. When reporting a security issue, follow `SECURITY.md` (do not open a public issue for sensitive vulnerabilities).

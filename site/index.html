@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flatstore - Independent Flatpak Repository</title>
+  <meta name="description" content="Browse apps published in the Flatstore Flatpak repository.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <a class="brand" href="#top">Flatstore</a>
+        <p class="tagline">An independent Flatpak repository.</p>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#featured">Featured</a>
+        <a href="#most-downloaded">Most Downloaded</a>
+        <a href="#new">New</a>
+        <a href="#apps">Browse</a>
+        <a href="#install">Install</a>
+        <a href="#docs">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <p class="status">v0.1 is in development. Localhost-first testing is active.</p>
+      <h1>Flatpak apps, with permissions shown clearly.</h1>
+      <p>
+        Flatstore is a repository, not a desktop app store. Browse apps published here,
+        read their AppStream metadata, and install them with the normal Flatpak command.
+      </p>
+      <p class="permission-note">
+        “This application has access to parts of your system beyond the standard Flatpak sandbox.”
+        Requesting extra permissions does not mean an app is malicious, but permissions are never hidden.
+      </p>
+    </section>
+
+    <section id="featured">
+      <div class="section-heading">
+        <h2>Featured</h2>
+        <p>Curated by Flatstore maintainers.</p>
+      </div>
+      <div id="featured-list" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="most-downloaded">
+      <div class="section-heading">
+        <h2>Most Downloaded</h2>
+        <p>Based on optional aggregated download counts. See the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+      <div id="popular-list" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="new">
+      <div class="section-heading">
+        <h2>New &amp; Recently Updated</h2>
+        <p>Recently added or updated apps in Flatstore.</p>
+      </div>
+      <div id="new-list" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="apps">
+      <div class="section-heading">
+        <h2>Browse all apps</h2>
+        <p>Search the app catalog generated from Flatstore’s signed AppStream data.</p>
+      </div>
+
+      <div class="search-row">
+        <label class="search-field">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="Try: hell jump, game, Purple Controller" autocomplete="off">
+        </label>
+        <label class="filter-field">
+          <span>Category</span>
+          <select id="category-filter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="result-count" class="result-count">Loading catalog…</p>
+      <div id="app-list" class="card-grid" aria-live="polite"></div>
+      <p id="catalog-error" class="error" hidden></p>
+    </section>
+
+    <section id="install">
+      <div class="section-heading">
+        <h2>Add the repository</h2>
+        <p>When published, use the standard Flatpak CLI. No custom client is required.</p>
+      </div>
+      <pre><code>flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
+flatpak install flatstore com.purplecontroller.helljump</code></pre>
+      <p class="muted">Local testing uses <code>http://localhost:8000/flatstore.flatpakrepo</code> instead.</p>
+    </section>
+
+    <section id="docs">
+      <div class="section-heading">
+        <h2>Documentation</h2>
+        <p>Guides for users, contributors, and maintainers.</p>
+      </div>
+      <div class="doc-grid">
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/README.md">README</a>
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/INSTALL.md">Install guide</a>
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/CONTRIBUTING.md">Contributing &amp; AI policy</a>
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/SECURITY.md">Security policy</a>
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/MAINTENANCE.md">Maintenance guide</a>
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/HOSTING_CLOUDFLARE.md">Cloudflare R2 + Workers</a>
+        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/UPDATE_POLICY.md">App update policy</a>
+        <a class="doc-link" href="privacy.html">Privacy policy</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Flatstore · Independent Flatpak repository · MIT licensed</p>
+      <p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/AramCZdev/flatstore">Source code</a></p>
+    </div>
+  </footer>
+
+  <dialog id="app-dialog">
+    <div class="dialog-inner">
+      <button id="close-dialog" class="close-button" type="button" aria-label="Close app details">×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

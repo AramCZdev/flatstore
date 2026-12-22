@@ -1,0 +1,17 @@
+# Flatpak/OSTree build artifacts (generated locally, never commit)
+.flatpak-builder/
+build-dir/
+repo/
+*.flatpak
+*.flatpakref
+
+# Local signing keys (NEVER commit private keys)
+gpg/
+*.gpg
+*.asc.private
+*.key
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp

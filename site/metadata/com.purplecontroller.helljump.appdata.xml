@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<components version="0.8" origin="flatpak">
+  <component type="desktop-application">
+    <id>com.purplecontroller.helljump</id>
+    <name>Hell Jump</name>
+    <summary>A hellish platformer</summary>
+    <project_license>LicenseRef-HJSAL 1.1</project_license>
+    <description>
+      <p>Play as a simple cube trying to jump, dodge, and survive your way out. Expect precise controls,
+      increasing difficulty, and a whole lot of rage-quits (in the best way).</p>
+      <p>Made with love (and probably a bit of frustration) in the Czech Republic ❤️.</p>
+      <p>About the Game</p>
+      <p>In Hell Jump you control a red cube trying to get out of Hell. Because the orange cube was bad
+      but red cube was good but hell accidently took you instead of the orange cube.</p>
+    </description>
+    <developer>
+      <name>Purple Controller</name>
+    </developer>
+    <launchable type="desktop-id">com.purplecontroller.helljump.desktop</launchable>
+    <icon type="cached" width="64" height="64">com.purplecontroller.helljump.png</icon>
+    <icon type="cached" width="128" height="128">com.purplecontroller.helljump.png</icon>
+    <icon type="stock">com.purplecontroller.helljump</icon>
+    <url type="homepage">https://purplecontroller.com/helljump</url>
+    <url type="bugtracker">https://github.com/PurpleController/hell-jump/issues</url>
+    <url type="vcs-browser">https://github.com/PurpleController/hell-jump</url>
+    <categories>
+      <category>Game</category>
+    </categories>
+    <screenshots>
+      <screenshot type="default">
+        <image type="source" width="1071" height="580">https://raw.githubusercontent.com/PurpleController/flathub-assets/main/helljump/wUFTOw.png</image>
+      </screenshot>
+      <screenshot>
+        <image type="source" width="1087" height="598">https://raw.githubusercontent.com/PurpleController/flathub-assets/main/helljump/cLONC5.png</image>
+      </screenshot>
+      <screenshot>
+        <image type="source" width="1149" height="643">https://raw.githubusercontent.com/PurpleController/flathub-assets/main/helljump/PvfQku.png</image>
+      </screenshot>
+    </screenshots>
+    <branding>
+      <color type="primary" scheme_preference="light">#fdf6e3</color>
+      <color type="primary" scheme_preference="dark">#002b36</color>
+    </branding>
+    <releases>
+      <release type="stable" version="1.1.3" timestamp="1787184000">
+        <description>
+          <ul>
+            <li>Initial Flathub release</li>
+          </ul>
+        </description>
+        <url>https://github.com/dulvui/ball2box/releases/tag/v4.1.5</url>
+      </release>
+    </releases>
+    <content_rating type="oars-1.1">
+      <content_attribute id="violence-cartoon">mild</content_attribute>
+      <content_attribute id="violence-fantasy">mild</content_attribute>
+      <content_attribute id="language-profanity">mild</content_attribute>
+      <content_attribute id="language-humor">mild</content_attribute>
+    </content_rating>
+    <bundle type="flatpak" runtime="org.freedesktop.Platform/x86_64/26.08" sdk="org.freedesktop.Sdk/x86_64/26.08">app/com.purplecontroller.helljump/x86_64/stable</bundle>
+  </component>
+</components>

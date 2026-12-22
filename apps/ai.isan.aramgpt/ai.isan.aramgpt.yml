@@ -1,0 +1,79 @@
+app-id: ai.isan.aramgpt
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: aramgpt
+separate-locales: false
+
+finish-args:
+  # The app loads https://aramgpt.is-an.ai, so it needs network access.
+  - --share=network
+  # Show a window on Wayland/X11.
+  - --socket=wayland
+  - --socket=fallback-x11
+  # Audio (if the website plays sound).
+  - --socket=pulseaudio
+  # GPU acceleration for Electron/Chromium.
+  - --device=dri
+  # Needed by Chromium/Electron.
+  - --share=ipc
+
+modules:
+  - name: aramgpt
+    buildsystem: simple
+    # Electron ships its own locale .pak files and resources/default_app.asar.
+    # flatpak-builder's default cleanup would strip them and break startup.
+    cleanup: []
+    build-commands:
+      # Install the app source files.
+      - install -Dm644 main.js /app/share/aramgpt/main.js
+      - install -Dm644 package.json /app/share/aramgpt/package.json
+      # Install desktop entry and app metadata.
+      - install -Dm644 ai.isan.aramgpt.desktop /app/share/applications/ai.isan.aramgpt.desktop
+      - install -Dm644 ai.isan.aramgpt.metainfo.xml /app/share/metainfo/ai.isan.aramgpt.metainfo.xml
+      # Install the icon so AppStream/appstreamcli can resolve the desktop icon.
+      - install -Dm644 ai.isan.aramgpt.png /app/share/icons/hicolor/128x128/apps/ai.isan.aramgpt.png
+      # Install the bundled Electron runtime (downloaded as a source below).
+      # flatpak-builder flattens locales/*.pak and resources/* when unpacking
+      # archives, so restore the directory layout Electron expects.
+      - mkdir -p /app/lib/electron/locales /app/lib/electron/resources
+      - cp -a electron/* /app/lib/electron/
+      - |
+        for pak in /app/lib/electron/*.pak; do
+          case "$(basename "$pak")" in
+            chrome_100_percent.pak|chrome_200_percent.pak|resources.pak) ;;
+            *) mv "$pak" /app/lib/electron/locales/ ;;
+          esac
+        done
+      - if [ -f /app/lib/electron/default_app.asar ]; then mv /app/lib/electron/default_app.asar /app/lib/electron/resources/; fi
+      - chmod +x /app/lib/electron/electron
+      # Launcher script. --no-sandbox is used because the Flatpak sandbox
+      # already provides isolation; Chromium's SUID sandbox does not work inside.
+      - install -Dm755 aramgpt.sh /app/bin/aramgpt
+    sources:
+      # Pinned to upstream commit 5ded257 (The-AramGPT-Foundation/AramGPT-App).
+      - type: file
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/main.js
+        sha256: a47e167b4d019a63ac83618b107fe6e738b8d2bcbdab9fd33cea1698582db803
+      - type: file
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/package.json
+        sha256: f11e765adda55ec7f8ef78c1c28fa46490218e8ae8274a328fe2dd639a996d25
+      - type: file
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/ai.isan.aramgpt.desktop
+        sha256: ee4fd8806047983e08740399cda39474665e091f350b2492ca9639d82445ea12
+      - type: file
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/ai.isan.aramgpt.metainfo.xml
+        sha256: 8896c7d7f03d782e0886ba3ea4cbac0ed61b52e643558d022b7869af04c37145
+      - type: file
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/ai.isan.aramgpt.png
+        sha256: 6e8edb4c2e46d931287d991ef54e26c5a7d468da7795891aeeea579ed8abca4f
+      - type: file
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/aramgpt.sh
+        sha256: 0686002a15fb10c34b1f146432d7c58420d4a0f39a759a776387f815eaebea27
+      # Prebuilt Electron binary (Linux x64), pinned by official SHA256.
+      - type: archive
+        url: https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-linux-x64.zip
+        sha256: c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c
+        dest: electron
+        only-arches:
+          - x86_64

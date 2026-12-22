@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-22T08:21:26Z",
+  "source": {
+    "ostree_repo": "repo",
+    "appstream_ref": "appstream/x86_64"
+  },
+  "stats_note": "Download counts are optional aggregated counts. Flatstore does not use tracking cookies or user accounts.",
+  "apps": [
+    {
+      "id": "ai.isan.aramgpt",
+      "name": "AramGPT",
+      "summary": "An app for AramGPT",
+      "description_html": "\n      <p>AramGPT is a desktop app that opens AramGPT in a focused Electron window.</p>\n      <p>This Flatpak packages the app for Linux and loads the AramGPT web interface.</p>\n    ",
+      "developer": "The AramGPT Foundation",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "Network",
+        "Chat"
+      ],
+      "urls": {
+        "homepage": "https://aramgpt.is-an.ai",
+        "bugtracker": "https://github.com/The-AramGPT-Foundation/AramGPT-App/issues",
+        "vcs-browser": "https://github.com/The-AramGPT-Foundation/AramGPT-App"
+      },
+      "icon": "icons/128x128/ai.isan.aramgpt.png",
+      "metadata": "metadata/ai.isan.aramgpt.appdata.xml",
+      "screenshots": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-04",
+          "type": "stable",
+          "description_html": ""
+        }
+      ],
+      "content_rating": {},
+      "bundle": {
+        "ref": "app/ai.isan.aramgpt/x86_64/stable",
+        "runtime": "org.freedesktop.Platform/x86_64/26.08",
+        "sdk": "org.freedesktop.Sdk/x86_64/26.08"
+      },
+      "permissions": [
+        {
+          "flag": "--share=network",
+          "description": "Shares the host network namespace with the sandbox."
+        },
+        {
+          "flag": "--socket=wayland",
+          "description": "Access to the Wayland display server."
+        },
+        {
+          "flag": "--socket=fallback-x11",
+          "description": "Access to X11 when Wayland is not available."
+        },
+        {
+          "flag": "--socket=pulseaudio",
+          "description": "Access to audio through PulseAudio."
+        },
+        {
+          "flag": "--device=dri",
+          "description": "Direct access to graphics/DRI devices."
+        },
+        {
+          "flag": "--share=ipc",
+          "description": "Access to inter-process communication (IPC)."
+        }
+      ],
+      "featured": true,
+      "featured_rank": null,
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "downloads": 0
+    },
+    {
+      "id": "com.purplecontroller.helljump",
+      "name": "Hell Jump",
+      "summary": "A hellish platformer",
+      "description_html": "\n      <p>Play as a simple cube trying to jump, dodge, and survive your way out. Expect precise controls,\n      increasing difficulty, and a whole lot of rage-quits (in the best way).</p>\n      <p>Made with love (and probably a bit of frustration) in the Czech Republic ❤️.</p>\n      <p>About the Game</p>\n      <p>In Hell Jump you control a red cube trying to get out of Hell. Because the orange cube was bad\n      but red cube was good but hell accidently took you instead of the orange cube.</p>\n    ",
+      "developer": "Purple Controller",
+      "license": "LicenseRef-HJSAL 1.1",
+      "categories": [
+        "Game"
+      ],
+      "urls": {
+        "homepage": "https://purplecontroller.com/helljump",
+        "bugtracker": "https://github.com/PurpleController/hell-jump/issues",
+        "vcs-browser": "https://github.com/PurpleController/hell-jump"
+      },
+      "icon": "icons/128x128/com.purplecontroller.helljump.png",
+      "metadata": "metadata/com.purplecontroller.helljump.appdata.xml",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PurpleController/flathub-assets/main/helljump/wUFTOw.png",
+          "width": 1071,
+          "height": 580,
+          "type": "default"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/PurpleController/flathub-assets/main/helljump/cLONC5.png",
+          "width": 1087,
+          "height": 598,
+          "type": ""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/PurpleController/flathub-assets/main/helljump/PvfQku.png",
+          "width": 1149,
+          "height": 643,
+          "type": ""
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.1.3",
+          "date": "2026-08-20",
+          "type": "stable",
+          "description_html": "\n          <ul>\n            <li>Initial Flathub release</li>\n          </ul>\n        "
+        }
+      ],
+      "content_rating": {
+        "violence-cartoon": "mild",
+        "violence-fantasy": "mild",
+        "language-profanity": "mild",
+        "language-humor": "mild"
+      },
+      "bundle": {
+        "ref": "app/com.purplecontroller.helljump/x86_64/stable",
+        "runtime": "org.freedesktop.Platform/x86_64/26.08",
+        "sdk": "org.freedesktop.Sdk/x86_64/26.08"
+      },
+      "permissions": [
+        {
+          "flag": "--share=ipc",
+          "description": "Access to inter-process communication (IPC)."
+        },
+        {
+          "flag": "--socket=fallback-x11",
+          "description": "Access to X11 when Wayland is not available."
+        },
+        {
+          "flag": "--socket=wayland",
+          "description": "Access to the Wayland display server."
+        },
+        {
+          "flag": "--socket=pulseaudio",
+          "description": "Access to audio through PulseAudio."
+        },
+        {
+          "flag": "--device=dri",
+          "description": "Direct access to graphics/DRI devices."
+        }
+      ],
+      "featured": true,
+      "featured_rank": null,
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "downloads": 0
+    }
+  ]
+}
