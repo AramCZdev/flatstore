@@ -1,21 +1,19 @@
 #!/usr/bin/env bash
-# Generate a .flatpakrepo file for the local Flatstore repository.
+# Generate the .flatpakrepo file for Flatstore.
 #
 # A .flatpakrepo file is a small INI config that tells Flatpak where the repo
 # is and which GPG public key to trust. Users can add the repo with one URL:
-#   flatpak remote-add --if-not-exists flatstore https://.../flatstore.flatpakrepo
+#   flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
 #
 # This script embeds the PUBLIC key only (base64). Never embed a private key.
 #
 # Usage:
 #   ./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> [BASE_URL]
-# Example (localhost):
-#   ./scripts/generate-flatpakrepo.sh ABCD1234 http://localhost:8000
 
 set -euo pipefail
 
 KEY_ID="${1:-}"
-BASE_URL="${2:-${BASE_URL:-http://localhost:8000}}"
+BASE_URL="${2:-${BASE_URL:-https://flatstore.aramcz.is-a.dev}}"
 REPO_DIR="${REPO_DIR:-repo}"
 TITLE="${TITLE:-Flatstore}"
 HOMEPAGE="${HOMEPAGE:-https://flatstore.aramcz.is-a.dev}"

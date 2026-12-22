@@ -1,6 +1,6 @@
-# App Update Policy (v0.1 plan)
+# App Update Policy
 
-This document describes the intended Flatstore update model.
+This document describes the Flatstore update model.
 
 ## Goal
 
@@ -60,6 +60,6 @@ The safe compromise is:
 - **trusted maintainer + validated routine update = no PR**
 - **permission/trust change = review required**
 
-## v0.1 status
+## Current status
 
-This is a policy/design note for v0.1. The automatic update channel (GitHub App/webhook) is not implemented yet. For now, maintainers publish reviewed updates manually using the local build/sign scripts.
+The automatic update channel (GitHub App/webhook) is not implemented yet. For now, maintainers publish reviewed updates manually using the build/sign scripts.

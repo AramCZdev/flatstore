@@ -1,4 +1,4 @@
-# Flatstore Maintenance Guide (v0.1)
+# Flatstore Maintenance Guide
 
 This guide is for the repository maintainer. It explains how the pieces fit together and how to operate them safely.
 
@@ -17,7 +17,7 @@ This guide is for the repository maintainer. It explains how the pieces fit toge
 - **Signing key**: highest trust. Keep it offline/private; never in git; never in PR workflows.
 - **Published repo**: only updated from trusted, reviewed builds.
 
-## Local maintainer flow (localhost-first)
+## Maintainer publishing flow
 
 ### A. Validate (safe)
 
@@ -58,31 +58,25 @@ Why this matters: `ostree summary -u --gpg-sign` alone signs the summary, but mo
 
 ### D. Generate `.flatpakrepo`
 
-Create/update `repo/flatstore.flatpakrepo` with the repo URL and base64 GPG public key:
+Create/update `repo/flatstore.flatpakrepo` with the production URL and base64 GPG public key:
 
 ```bash
-gpg --export <YOUR_GPG_KEY_ID> | base64 -w0
+./scripts/generate-flatpakrepo.sh <YOUR_GPG_KEY_ID> https://flatstore.aramcz.is-a.dev
 ```
 
-Put that value in `GPGKey=`.
-
-### E. Serve locally for testing
+### E. Stage the website and serve locally for verification
 
 ```bash
 python3 -m http.server --directory repo 8000
 ```
 
-### F. Test as a user
+### F. Verify with Flatpak
 
 ```bash
-flatpak remote-add --user --if-not-exists flatstore-local http://localhost:8000/flatstore.flatpakrepo
-flatpak install --user flatstore-local com.purplecontroller.helljump
-flatpak run com.purplecontroller.helljump
+flatpak --user remote-ls flatstore-local
 ```
 
 ## Publishing updates
-
-For v0.1, maintainers publish updates manually:
 
 1. Update the manifest (new release URL + sha256).
 2. Validate and review.
@@ -93,9 +87,9 @@ For v0.1, maintainers publish updates manually:
 
 Users then run `flatpak update`.
 
-Long-term policy (see `docs/UPDATE_POLICY.md`): after an app is initially reviewed and trusted, routine updates from the authorized maintainer should not require a new PR every time. Permission/trust changes still require review.
+See `docs/UPDATE_POLICY.md` for the authorized-maintainer update policy: after an app is initially reviewed and trusted, routine updates should not require a new PR for every release, while permission/trust changes still require review.
 
-## Cloudflare hosting (planned)
+## Cloudflare hosting
 
 Because Flatstore is a static OSTree repo, it fits static hosting well:
 - **Cloudflare R2** can store the `repo/` objects and static files.

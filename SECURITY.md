@@ -11,7 +11,7 @@ If you find a security issue in Flatstore's infrastructure, scripts, workflows, 
 
 Please include: what is affected, impact, reproduction steps, and any suggested fix.
 
-## Security model (v0.1)
+## Security model
 
 ### What we protect
 - The integrity of the OSTree repository metadata and published artifacts.
@@ -52,11 +52,10 @@ Please include: what is affected, impact, reproduction steps, and any suggested 
 
 Flatstore documents permissions clearly and does not hide or downplay them. Extra permissions do not automatically mean malware, but they must be disclosed. Flatstore cannot change permission warnings shown by external software centers.
 
-## Known v0.1 limitations
+## Known limitations
 
 - No automated malware scanning.
 - No sandbox for executing arbitrary app behavior during review.
 - Community submission process is manual.
-- Hosting/signing infrastructure is still being hardened (localhost-first development).
 
 We will document changes to the security model as the project evolves.

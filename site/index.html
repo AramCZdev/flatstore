@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flatstore - Independent Flatpak Repository</title>
-  <meta name="description" content="Browse apps published in the Flatstore Flatpak repository.">
+  <title>Flatstore</title>
+  <meta name="description" content="Flatstore — an independent Flatpak repository. Browse apps, permissions, and install with the standard Flatpak CLI.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -28,11 +28,11 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <p class="status">v0.1 is in development. Localhost-first testing is active.</p>
-      <h1>Flatpak apps, with permissions shown clearly.</h1>
+      <h1>Flatstore</h1>
       <p>
-        Flatstore is a repository, not a desktop app store. Browse apps published here,
-        read their AppStream metadata, and install them with the normal Flatpak command.
+        Flatpak apps, with permissions shown clearly. Flatstore is a repository,
+        not a desktop app store. Browse apps published here, read their AppStream
+        metadata, and install them with the normal Flatpak command.
       </p>
       <p class="permission-note">
         “This application has access to parts of your system beyond the standard Flatpak sandbox.”
@@ -73,7 +73,7 @@
       <div class="search-row">
         <label class="search-field">
           <span>Search</span>
-          <input id="search" type="search" placeholder="Try: hell jump, game, Purple Controller" autocomplete="off">
+          <input id="search" type="search" placeholder="Try: hell jump, aramgpt, game" autocomplete="off">
         </label>
         <label class="filter-field">
           <span>Category</span>
@@ -91,26 +91,22 @@
     <section id="install">
       <div class="section-heading">
         <h2>Add the repository</h2>
-        <p>When published, use the standard Flatpak CLI. No custom client is required.</p>
+        <p>Use the standard Flatpak CLI. No custom client is required.</p>
       </div>
       <pre><code>flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
 flatpak install flatstore com.purplecontroller.helljump</code></pre>
-      <p class="muted">Local testing uses <code>http://localhost:8000/flatstore.flatpakrepo</code> instead.</p>
     </section>
 
     <section id="docs">
       <div class="section-heading">
         <h2>Documentation</h2>
-        <p>Guides for users, contributors, and maintainers.</p>
+        <p>Guides for users and contributors.</p>
       </div>
       <div class="doc-grid">
         <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/README.md">README</a>
         <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/INSTALL.md">Install guide</a>
         <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/CONTRIBUTING.md">Contributing &amp; AI policy</a>
         <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/SECURITY.md">Security policy</a>
-        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/MAINTENANCE.md">Maintenance guide</a>
-        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/HOSTING_CLOUDFLARE.md">Cloudflare R2 + Workers</a>
-        <a class="doc-link" href="https://github.com/AramCZdev/flatstore/blob/main/docs/UPDATE_POLICY.md">App update policy</a>
         <a class="doc-link" href="privacy.html">Privacy policy</a>
       </div>
     </section>

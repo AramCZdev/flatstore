@@ -1,6 +1,6 @@
-# Hosting Flatstore on Cloudflare (R2 + Workers) - v0.1 plan
+# Hosting Flatstore on Cloudflare (R2 + Workers)
 
-This document explains how Flatstore can be hosted as static files. It is written for the localhost-first v0.1 stage: **the design is here, but you should only publish after you have a signed, tested local repo.**
+This document explains how Flatstore is hosted as static files. Only build and sign on a trusted machine, then upload the signed repository contents.
 
 ## Why this fits
 
@@ -55,11 +55,10 @@ Point `flatstore.aramcz.is-a.dev` to the Worker route (Cloudflare DNS). Then the
 https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
 ```
 
-## Local-first workflow (recommended)
+## Publishing workflow
 
-1. Test everything on localhost (`python3 -m http.server --directory repo 8000`).
-2. Confirm `flatpak remote-add`, `install`, `run`, and `update` work.
-3. Only then upload the signed repo to R2.
-4. Verify the public URL with the same Flatpak commands.
+1. Build, sign, and verify the repo before uploading (`./scripts/verify-repo.sh <KEY_ID>`).
+2. Upload the signed `repo/` contents to R2.
+3. Verify the public URL with `flatpak remote-add`, `install`, `run`, and `update`.
 
 This keeps publishing deliberate and reviewable.

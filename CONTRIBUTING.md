@@ -5,9 +5,9 @@ Thank you for helping build Flatstore. Flatstore is an independent Flatpak repos
 ## What kinds of submissions are welcome
 
 - **Official apps** maintained by their original developers.
-- **Community-maintained Flatpak packages** (accepted only after manual review; not enabled for automatic publishing in v0.1).
+- **Community-maintained Flatpak packages** (accepted only after manual review; never auto-published).
 
-## How to propose an app (current v0.1 process)
+## How to propose an app
 
 1. Fork the repository and create a branch.
 2. Add your manifest under `apps/<app-id>/<app-id>.yml` (or `.yaml`/`.json`).

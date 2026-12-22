@@ -267,8 +267,7 @@ function openAppById(appId) {
 
     <div class="detail-section">
       <h3>Install</h3>
-      <pre><code>flatpak install --user flatstore-local ${escapeHtml(installRef)}</code></pre>
-      <p class="muted">Public command will use the <code>flatstore</code> remote name after publication.</p>
+      <pre><code>flatpak install flatstore ${escapeHtml(installRef)}</code></pre>
     </div>
 
     <div class="detail-section">
@@ -340,5 +339,5 @@ fetch("catalog.json", { cache: "no-cache" })
   .catch((error) => {
     resultCount.textContent = "Catalog unavailable";
     catalogError.hidden = false;
-    catalogError.textContent = `Could not load catalog.json: ${error.message}. Run scripts/generate-catalog.py and stage the site.`;
+    catalogError.textContent = "Could not load the app catalog. Please try again later.";
   });
