@@ -7,7 +7,7 @@ Flatstore distributes software to users, so we treat security as a core requirem
 If you find a security issue in Flatstore's infrastructure, scripts, workflows, or published metadata:
 
 - **Do not** open a public issue with exploit details.
-- Contact the maintainer privately first (repository owner: AramCZ / Purple Controller). If a private channel is not yet listed, open a minimal issue asking for a private contact channel without disclosing details.
+- Contact the maintainer privately first via the email [aramcz@protonmail.com](mailto:aramcz@pprotonmail.com) or open a minimal issue asking for a private contact channel without disclosing details.
 
 Please include: what is affected, impact, reproduction steps, and any suggested fix.
 
