@@ -158,17 +158,17 @@ AppStream metadata produces the listing on the Flatstore website: name, summary,
 </component>
 ```
 
-**Age suitability:** Flatstore estimates an age guidance label from the app's OARS 1.1 `<content_rating>` descriptors and shows the content levels alongside it. Include the relevant `<content_attribute>` entries honestly (levels: `none`, `mild`, `moderate`, `intense`). The mapping is:
+**Age suitability (required for new apps):** Flatstore estimates an age guidance label from the app's OARS 1.1 `<content_rating>` descriptors. Include the relevant `<content_attribute>` entries honestly (levels: `none`, `mild`, `moderate`, `intense`). The mapping is:
 
 | Highest OARS level | Shown age |
 | --- | --- |
-| No descriptors | Age not specified |
 | All `none` | All ages |
 | `mild` | 7+ |
 | `moderate` | 12+ |
 | `intense` | 16+ (18+ for adult-oriented descriptors such as explicit sexual content, realistic violence, self-harm, or drugs) |
+| No descriptors | Age 12+ (Flatstore default, clearly labeled) |
 
-This is an OARS-derived estimate, not an official publisher age rating; apps without OARS descriptors are shown as "Age not specified".
+Every app listed on the website gets an age rating. If a publisher does not provide OARS descriptors, Flatstore automatically applies a conservative **12+ default** and labels it as a Flatstore default (not publisher-provided metadata). To replace the default with accurate guidance, add OARS 1.1 descriptors to your AppStream metadata. The rating is an estimate, not an official publisher age rating.
 
 Validate your metadata:
 
@@ -224,7 +224,7 @@ Updates follow the **same PR and review process** as new submissions. Bump the v
 - Invalid or mismatched app ID / folder / filename
 - Unpinned sources or unverifiable upstream origin
 - Unnecessary or unexplained permissions
-- Missing or inaccurate license / AppStream metadata / OARS content rating
+- Missing or inaccurate license / AppStream metadata / OARS content rating (new apps must include OARS descriptors)
 - Build takes longer than 30 minutes on GitHub Actions without an acceptable prebuilt alternative
 - Undisclosed or fully AI-generated submissions
 - Build artifacts committed to the repository

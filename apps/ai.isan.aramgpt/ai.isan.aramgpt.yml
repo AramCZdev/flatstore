@@ -51,24 +51,24 @@ modules:
       # already provides isolation; Chromium's SUID sandbox does not work inside.
       - install -Dm755 aramgpt.sh /app/bin/aramgpt
     sources:
-      # Pinned to upstream commit 5ded257 (The-AramGPT-Foundation/AramGPT-App).
+      # Pinned to upstream commit 7209009 (The-AramGPT-Foundation/AramGPT-App).
       - type: file
-        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/main.js
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/7209009/main.js
         sha256: a47e167b4d019a63ac83618b107fe6e738b8d2bcbdab9fd33cea1698582db803
       - type: file
-        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/package.json
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/7209009/package.json
         sha256: f11e765adda55ec7f8ef78c1c28fa46490218e8ae8274a328fe2dd639a996d25
       - type: file
-        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/ai.isan.aramgpt.desktop
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/7209009/ai.isan.aramgpt.desktop
         sha256: ee4fd8806047983e08740399cda39474665e091f350b2492ca9639d82445ea12
       - type: file
-        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/ai.isan.aramgpt.metainfo.xml
-        sha256: 8896c7d7f03d782e0886ba3ea4cbac0ed61b52e643558d022b7869af04c37145
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/7209009/ai.isan.aramgpt.metainfo.xml
+        sha256: f1d99466b3abb2fc0c07a6a956988a1336f8eec8f562f95ed0a6b0e7d278fb25
       - type: file
-        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/ai.isan.aramgpt.png
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/7209009/ai.isan.aramgpt.png
         sha256: 6e8edb4c2e46d931287d991ef54e26c5a7d468da7795891aeeea579ed8abca4f
       - type: file
-        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/5ded257/aramgpt.sh
+        url: https://raw.githubusercontent.com/The-AramGPT-Foundation/AramGPT-App/7209009/aramgpt.sh
         sha256: 0686002a15fb10c34b1f146432d7c58420d4a0f39a759a776387f815eaebea27
       # Prebuilt Electron binary (Linux x64), pinned by official SHA256.
       - type: archive

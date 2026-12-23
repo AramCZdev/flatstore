@@ -11,7 +11,7 @@ Describe what this PR changes (new app or update — updates also require a PR a
 - [ ] Manifest path: `apps/<app-id>/<app-id>.yml`
 - [ ] App ID is reverse-DNS and filename matches
 - [ ] Sources are pinned (URLs + checksums) where applicable
-- [ ] AppStream metadata includes license and OARS age suitability descriptors
+- [ ] AppStream metadata includes license and OARS age suitability descriptors (required for new apps; otherwise a Flatstore default rating applies)
 - [ ] I ran `python3 scripts/validate_manifests.py apps` locally
 
 ## Permission transparency

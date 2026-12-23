@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:54:28Z",
+  "generated_at": "2026-12-23T15:40:49Z",
   "source": {
     "ostree_repo": "repo",
     "appstream_ref": "appstream/x86_64"
@@ -33,7 +33,12 @@
           "description_html": ""
         }
       ],
-      "content_rating": {},
+      "content_rating": {
+        "social-chat": "moderate",
+        "social-info": "mild"
+      },
+      "rating_source": "publisher",
+      "default_age": "",
       "bundle": {
         "ref": "app/ai.isan.aramgpt/x86_64/stable",
         "runtime": "org.freedesktop.Platform/x86_64/26.08",
@@ -68,8 +73,8 @@
       "featured": true,
       "community": false,
       "featured_rank": null,
-      "added": "2026-12-22",
-      "updated": "2026-12-22",
+      "added": "2026-12-04",
+      "updated": "2026-12-04",
       "downloads": 0
     },
     {
@@ -123,6 +128,8 @@
         "language-profanity": "mild",
         "language-humor": "mild"
       },
+      "rating_source": "publisher",
+      "default_age": "",
       "bundle": {
         "ref": "app/com.purplecontroller.helljump/x86_64/stable",
         "runtime": "org.freedesktop.Platform/x86_64/26.08",
@@ -153,8 +160,8 @@
       "featured": true,
       "community": false,
       "featured_rank": null,
-      "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "added": "2026-08-20",
+      "updated": "2026-08-20",
       "downloads": 0
     }
   ]

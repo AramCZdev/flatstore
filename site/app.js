@@ -95,14 +95,21 @@ const OARS_ADULT_ATTRIBUTES = new Set([
 ]);
 
 // Estimate an age band from OARS 1.1 content descriptors.
-// Flatstore does not invent a rating when the publisher provides no OARS data.
+// Apps without publisher OARS data get a clearly labeled Flatstore default
+// estimate so every listed app has an age rating.
 function ageFromOars(app) {
   const rawEntries = Object.entries(app.content_rating || {})
     .filter(([, value]) => typeof value === "string")
     .map(([key, value]) => [key, value.toLowerCase()]);
 
   if (!rawEntries.length) {
-    return { age: "Age not specified", severity: "", known: false };
+    const fallbackAge = app.default_age || "12+";
+    return {
+      age: fallbackAge,
+      severity: "moderate",
+      known: true,
+      source: "flatstore-default",
+    };
   }
 
   const present = rawEntries.filter(([, level]) => level !== "none" && OARS_LEVELS.includes(level));
@@ -125,7 +132,7 @@ function ageFromOars(app) {
     age = "All ages";
   }
 
-  return { age, severity, known: true };
+  return { age, severity, known: true, source: app.rating_source || "publisher" };
 }
 
 function ageBadge(app) {
@@ -133,7 +140,8 @@ function ageBadge(app) {
   if (!info.known) {
     return '<span class="badge muted-badge">Age not specified</span>';
   }
-  return `<span class="badge age-badge">Age ${escapeHtml(info.age)}</span>`;
+  const suffix = info.source === "flatstore-default" ? " (default)" : "";
+  return `<span class="badge age-badge">Age ${escapeHtml(info.age)}${suffix}</span>`;
 }
 
 function appCard(app, extraBadge = "") {
@@ -324,19 +332,23 @@ function contentRatingSection(app) {
   const info = ageFromOars(app);
   const entries = oarsEntries(app);
   if (!info.known || !entries.length) {
+    const fallback = app.default_age || "12+";
     return `
       <div class="detail-section">
         <h3>Age suitability</h3>
-        <p><strong>Age not specified</strong></p>
-        <p class="muted">The publisher did not provide OARS content descriptors for this app, so no age guidance can be estimated.</p>
+        <p><strong>Age ${escapeHtml(fallback)} (Flatstore default)</strong></p>
+        <p class="muted">The publisher did not provide OARS content descriptors. Flatstore applies a conservative default age estimate so every app has age guidance. Accurate OARS metadata from the publisher replaces this default.</p>
       </div>
     `;
   }
+  const note = info.source === "flatstore-default"
+    ? "Flatstore default estimate, not an official publisher age rating."
+    : "Estimated from the app's OARS content descriptors, not an official publisher age rating.";
   return `
     <div class="detail-section">
       <h3>Age suitability</h3>
       <p><strong>Age ${escapeHtml(info.age)}</strong></p>
-      <p class="muted">Estimated from the app's OARS content descriptors, not an official publisher age rating.</p>
+      <p class="muted">${note}</p>
     </div>
   `;
 }

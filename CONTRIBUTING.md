@@ -32,6 +32,7 @@ A maintainer will review the manifest. **No application is published automatical
 - Filename matches the app ID.
 - No duplicate app IDs.
 - Sources must be pinned and verifiable (use stable URLs and checksums where applicable).
+- AppStream metadata must include OARS 1.1 `<content_rating>` descriptors so new apps have accurate age guidance on the website. Apps without OARS descriptors receive a clearly labeled Flatstore default age estimate (12+).
 
 ## Build / packaging rules
 

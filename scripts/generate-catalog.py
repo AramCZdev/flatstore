@@ -41,6 +41,12 @@ APPSTREAM_PATH = "/appstream.xml.gz"
 # a malformed submission from injecting scripts into the static website.
 ALLOWED_TAGS = {"p", "ul", "ol", "li", "em", "strong", "code"}
 
+# Flatstore applies a conservative default age estimate when an app's AppStream
+# metadata has no OARS content descriptors. This guarantees every app listed on
+# the website has age guidance; the UI labels it as a Flatstore default rather
+# than pretending the publisher supplied OARS data.
+DEFAULT_AGE_ESTIMATE = "12+"
+
 PERMISSION_DESCRIPTIONS = {
     "--share=ipc": "Access to inter-process communication (IPC).",
     "--socket=x11": "Access to the X11 display server.",
@@ -260,6 +266,8 @@ def parse_component(component: ET.Element, repo_dir: Path, site_dir: Path) -> di
         if key and value:
             content_rating[key] = value
 
+    has_oars = any(isinstance(value, str) and value.strip() for value in content_rating.values())
+
     bundle_node = None
     for node in component.findall("bundle"):
         if node.attrib.get("type") == "flatpak":
@@ -302,6 +310,8 @@ def parse_component(component: ET.Element, repo_dir: Path, site_dir: Path) -> di
         "screenshots": screenshots,
         "releases": releases,
         "content_rating": content_rating,
+        "rating_source": "publisher" if has_oars else "flatstore-default",
+        "default_age": "" if has_oars else DEFAULT_AGE_ESTIMATE,
         "bundle": bundle,
         "permissions": load_permissions(app_id),
         "featured": False,
@@ -395,6 +405,12 @@ def main() -> int:
             app["added"] = latest_release_date
 
         app["downloads"] = int(download_counts.get(app["id"], 0))
+        if app["rating_source"] == "flatstore-default":
+            print(
+                f"Warning: no OARS content descriptors for {app['id']}; "
+                f"using Flatstore default age estimate ({DEFAULT_AGE_ESTIMATE}).",
+                file=sys.stderr,
+            )
         apps.append(app)
 
     missing_featured = sorted(
