@@ -2,11 +2,13 @@
 
 This document describes how updates to apps published in Flatstore are handled.
 
-## Current rule: every update requires a pull request
+## Current rule: manifest updates require a pull request
 
-All app updates — including routine version bumps, checksum changes, and metadata fixes — must go through a pull request and manual review, just like the initial submission.
+All app manifest updates — including routine version bumps, checksum changes, and metadata fixes — must go through a pull request and manual review, just like the initial submission.
 
-There is currently **no automatic publishing** and **no PR-free update channel** for any app, including apps maintained by their original developers.
+**Exception (source pointer only):** app packaging kept in git submodules under `apps/` has its submodule pointer checked daily by `.github/workflows/update-submodules.yml` and pushed directly to `main` when upstream gains new commits. This only moves the recorded upstream commit; it does not build, sign, or publish anything. A maintainer still reviews the new upstream commits before building and signing an update to the repository.
+
+There is currently **no automatic publishing** and **no PR-free publishing channel** for any app, including apps maintained by their original developers.
 
 ## How to submit an update
 
@@ -33,4 +35,4 @@ No application is published automatically. A passing CI check is validation, not
 
 ## Future changes
 
-If Flatstore later introduces an authorized-maintainer update channel that does not require a PR for routine releases, this policy will be updated first and the trust controls will be documented here. Until then, the PR requirement applies to all updates.
+If Flatstore later introduces an authorized-maintainer update channel that does not require a PR for routine releases, this policy will be updated first and the trust controls will be documented here. Until then, the PR requirement applies to all manifest and publishing changes; the daily submodule pointer push is the only automated change on `main`.

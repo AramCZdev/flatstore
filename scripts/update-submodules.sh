@@ -3,8 +3,8 @@
 # branch and move the recorded submodule pointer to the latest commit.
 #
 # This script does NOT commit, push, build, or sign anything. The daily GitHub
-# Action runs it and opens/updates a pull request so submodule updates still go
-# through review.
+# Action runs it and commits/pushes the pointer changes directly to main.
+# Building, signing, and publishing still require a separate manual step.
 #
 # Usage:
 #   ./scripts/update-submodules.sh

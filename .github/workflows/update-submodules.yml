@@ -1,8 +1,8 @@
 name: Update app submodules
 
-# Checks app submodules daily for new upstream commits and opens/updates a pull
-# request with the pointer changes. Updates still require maintainer review and
-# are never published automatically.
+# Checks app submodules daily for new upstream commits and pushes the updated
+# pointers directly to main. Building, signing, and publishing still require a
+# separate manual maintainer step; no app is published automatically.
 on:
   schedule:
     - cron: '0 7 * * *'
@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   update-submodules:
@@ -31,23 +30,13 @@ jobs:
           python3 -m pip install --quiet pyyaml
           python3 scripts/validate_manifests.py apps
 
-      - name: Open or update pull request
+      - name: Commit and push to main
         if: steps.update.outputs.changed == 'yes'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          branch='auto-update-submodules'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Update app submodules ($(date -u +%Y-%m-%d))"
-          git push --force origin "HEAD:refs/heads/$branch"
-
-          title='Update app submodules'
-          body='Automated daily submodule check. Please review the new upstream commits before merging; nothing is built or published automatically.'
-
-          if gh pr view "$branch" --json number >/dev/null 2>&1; then
-            gh pr edit "$branch" --title "$title" --body "$body"
-          else
-            gh pr create --base main --head "$branch" --title "$title" --body "$body"
-          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
