@@ -33,6 +33,12 @@ A maintainer will review the manifest. **No application is published automatical
 - No duplicate app IDs.
 - Sources must be pinned and verifiable (use stable URLs and checksums where applicable).
 
+## Build / packaging rules
+
+- **Precompiled binaries are recommended** when they come from a trusted, verifiable upstream release and are pinned with checksums.
+- You may also build from source in the manifest (`build-commands` / build modules), but the app **must compile/build in at most 30 minutes on GitHub Actions**. If it takes longer, the submission may be rejected or asked to provide a faster/verified prebuilt release path.
+- Keep manifests reviewable: avoid unnecessary complexity, opaque build steps, or unpinned dependencies.
+
 ## Permission transparency (required)
 
 In your PR description, list the app's `finish-args` permissions in plain language. Be honest and specific.
@@ -68,6 +74,6 @@ A submission that hides AI usage or appears fully AI-generated will be rejected.
 - Building and signing are done by maintainers in a controlled environment.
 - Repository signing keys are never exposed to PRs.
 
-## Code of conduct / communication
+## Code of conduct
 
-Be respectful, be clear, and prefer evidence over assumptions. When reporting a security issue, follow `SECURITY.md` (do not open a public issue for sensitive vulnerabilities).
+See [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Be respectful, be clear, and prefer evidence over assumptions. When reporting a security issue, follow `SECURITY.md` (do not open a public issue for sensitive vulnerabilities).

@@ -89,6 +89,8 @@ modules:
 Requirements:
 - Required top-level fields: `app-id` (or legacy `id`), `runtime`, `runtime-version`, `sdk`, `command`, `modules`.
 - **Pin sources with `sha256` checksums.** Prefer stable release URLs over moving branch tips.
+- **Precompiled binaries are recommended** when they come from a trusted, verifiable upstream release.
+- Building/compiling from source in the manifest is allowed, but the app **must compile/build in at most 30 minutes on GitHub Actions**. If it takes longer, provide a faster or verified prebuilt release path.
 - Use standard hicolor icon sizes (`128x128`, `256x256`, or `scalable`) — AppStream will reject icons in nonstandard directories such as `192x192`.
 - Only request the `finish-args` permissions the app actually needs.
 
@@ -223,5 +225,6 @@ Updates follow the **same PR and review process** as new submissions. Bump the v
 - Unpinned sources or unverifiable upstream origin
 - Unnecessary or unexplained permissions
 - Missing or inaccurate license / AppStream metadata / OARS content rating
+- Build takes longer than 30 minutes on GitHub Actions without an acceptable prebuilt alternative
 - Undisclosed or fully AI-generated submissions
 - Build artifacts committed to the repository
