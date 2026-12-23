@@ -27,16 +27,15 @@ python3 scripts/validate_manifests.py apps
 ./scripts/sign-repo.sh <GPG_KEY_ID>
 ./scripts/verify-repo.sh <GPG_KEY_ID>
 
-# 4. Regenerate the website catalog and stage files into repo/
+# 4. Regenerate the website catalog and generate the R2 repository config
 python3 scripts/generate-catalog.py
-./scripts/stage-site.sh
 ./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev
 
 # 5. Upload the signed repo to R2 (reads credentials from .r2.env)
 ./scripts/upload-r2.sh
 ```
 
-Then commit and push the updated `site/` files so Render deploys the website/catalog:
+Commit and push the updated `site/` catalog files so Render deploys the website. The R2 upload in step 5 publishes the signed Flatpak repository and app files:
 
 ```bash
 git add site/
@@ -77,4 +76,4 @@ flatpak --user remote-ls flatstore-local
 ## Hosting
 
 - **Website** (`site/`): served by Render from Git (`rootDir: site`). Push `site/` changes to deploy.
-- **Flatpak repo** (`repo/`): signed locally and uploaded to Cloudflare R2 via `./scripts/upload-r2.sh`. Never commit or upload an unsigned repo.
+- **Flatpak repo and app files** (`repo/`): signed locally and uploaded to Cloudflare R2 via `./scripts/upload-r2.sh`. Never commit or upload an unsigned repo.

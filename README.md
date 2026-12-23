@@ -5,7 +5,7 @@
 > [!NOTE]
 > Flatstore is in pre-release. Expect bugs
 
-- **Repository URL:** `https://flatstore.onrender.com/flatstore.flatpakrepo`
+- **Repository URL:** `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev/flatstore.flatpakrepo`
 - **Website:** `https://flatstore.onrender.com/`
 
 ## Install
@@ -61,7 +61,7 @@ The website uses no accounts, advertising trackers, or analytics cookies. Read t
 - [Security policy](SECURITY.md)
 - [App update policy](docs/UPDATE_POLICY.md)
 - [Maintenance guide](docs/MAINTENANCE.md)
-- [Render hosting](docs/HOSTING_RENDER.md)
+- [Hosting](docs/HOSTING_RENDER.md)
 
 ## License
 

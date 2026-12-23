@@ -1,8 +1,10 @@
 # Hosting
 
-Flatstore has two separate static uploads:
+Flatstore uses two hosts:
 
-1. **Website** (`site/`): plain HTML/CSS/JS/JSON, served by Render from `site/` using [`render.yaml`](../render.yaml) (`echo "No build step"`). Current site URL: `https://flatstore.onrender.com/`.
-2. **Signed Flatpak repo** (`repo/`): generated locally, signed with GPG, and uploaded to your static repo host. Gitignored and never committed.
+1. **Website** (`site/`): HTML, CSS, JavaScript, catalog JSON, and metadata are served by Render from Git using [`render.yaml`](../render.yaml). The public website is `https://flatstore.onrender.com/`.
+2. **Flatpak repository and app storage** (`repo/`): built and signed locally, then uploaded to Cloudflare R2. The public repository URL is `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`.
 
-Keep signing local: never put the GPG private key in Render, Git, or GitHub Actions. See [MAINTENANCE.md](MAINTENANCE.md) for the build/sign steps.
+The `.flatpakrepo` file is available from the website and points Flatpak clients to the R2 repository. See [MAINTENANCE.md](MAINTENANCE.md) for publishing steps.
+
+Keep signing local: never put the GPG private key or `.r2.env` in Git, R2, or GitHub Actions.
