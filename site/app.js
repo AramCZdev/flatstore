@@ -144,15 +144,30 @@ function ageBadge(app) {
   return `<span class="badge age-badge">Age ${escapeHtml(info.age)}${suffix}</span>`;
 }
 
+const REVIEWED_TOOLTIP =
+  "Reviewed app: Flatstore maintainers checked this app's manifest, permissions, and metadata before publication. Extra permissions are shown in the app details; this is not a security guarantee.";
+const COMMUNITY_TOOLTIP =
+  "Community maintained: this packaging is updated by the community. Flatstore still reviews changes before publishing, but upstream releases and maintenance are community-driven. Extra permissions are shown in the app details.";
+
+// Inline mark shown right after an app title. Normal apps get a green checkmark;
+// community-maintained apps get a yellow checkmark with an "i" for extra info.
+// Hovering or focusing explains why the mark is there.
+function trustBadge(app) {
+  const community = Boolean(app.community);
+  const tooltip = community ? COMMUNITY_TOOLTIP : REVIEWED_TOOLTIP;
+  const label = community ? "Community maintained" : "Reviewed app";
+  const glyph = community ? "✓i" : "✓";
+  return `<span class="trust-badge ${community ? "trust-community" : "trust-reviewed"}" data-tooltip="${escapeHtml(tooltip)}" aria-label="${escapeHtml(label)}: ${escapeHtml(tooltip)}">${glyph}</span>`;
+}
+
 function appCard(app, extraBadge = "") {
   return `
     <button class="app-card" type="button" data-app-id="${escapeHtml(app.id)}">
       ${iconHtml(app, "app-icon")}
       <div>
-        <h3>${escapeHtml(app.name)}</h3>
+        <h3>${escapeHtml(app.name)}${trustBadge(app)}</h3>
         <p>${escapeHtml(app.summary)}</p>
         ${ageBadge(app)}
-        ${app.community ? '<span class="badge community-badge">Community maintained</span>' : ""}
         ${extraBadge}
         ${categoryBadges(app)}
       </div>
@@ -364,7 +379,7 @@ function openAppById(appId) {
     <div class="detail-header">
       ${iconHtml(app, "app-icon")}
       <div>
-        <h2>${escapeHtml(app.name)}</h2>
+        <h2>${escapeHtml(app.name)}${trustBadge(app)}</h2>
         <p class="muted">${escapeHtml(app.summary)}</p>
       </div>
     </div>
@@ -380,7 +395,7 @@ function openAppById(appId) {
       <span><strong>Downloads:</strong> ${Number(app.downloads) > 0 ? escapeHtml(String(app.downloads)) : "Not counted"}</span>
     </div>
 
-    <p>${categoryBadges(app)} ${app.featured ? '<span class="badge">Featured</span>' : ""} ${app.community ? '<span class="badge community-badge">Community maintained</span>' : ""}</p>
+    <p>${categoryBadges(app)} ${app.featured ? '<span class="badge">Featured</span>' : ""}</p>
 
     <div class="detail-section">
       <h3>Description</h3>

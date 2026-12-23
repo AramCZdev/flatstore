@@ -309,7 +309,47 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 
 .muted-badge { background: var(--line); color: var(--text); }
 .age-badge { background: var(--accent); color: #fff; }
-.community-badge { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+
+/* Inline trust marks after app titles (green check / yellow check + info "i"). */
+.trust-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.4rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  vertical-align: middle;
+  cursor: help;
+}
+.trust-reviewed { background: var(--accent); color: #fff; }
+.trust-community { background: var(--warning); color: var(--bg); }
+.trust-badge::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.45rem);
+  z-index: 30;
+  width: max-content;
+  max-width: 270px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.trust-badge:hover::after, .app-card:focus-visible .trust-badge::after { opacity: 1; }
 
 .footer-inner {
   display: flex;
