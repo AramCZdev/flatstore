@@ -215,9 +215,13 @@ Fully AI-generated apps are not allowed: you must understand, review, and test w
 3. Only after approval does a maintainer build the app in an isolated environment, sign the OSTree repository, regenerate the website catalog, and upload the signed repository.
 4. Users install it with the standard Flatpak CLI from `https://flatstore.onrender.com/flatstore.flatpakrepo`.
 
+**Important:** merging a PR only adds/changes the manifest in this Git repo. It does **not** publish the app to users. A maintainer must still build, sign, regenerate the catalog, and upload the signed `repo/` (see [Maintenance](MAINTENANCE.md)). Until that is done, the app will not appear in `flatpak remote-ls` or on the website.
+
 ## 9. Updating an app
 
 Updates follow the **same PR and review process** as new submissions. Bump the version, update release URLs/checksums and AppStream `<releases>`, run the validator, and open a PR explaining what changed. See [`UPDATE_POLICY.md`](UPDATE_POLICY.md).
+
+After the PR is merged, a maintainer still has to rebuild, re-sign, and upload the Flatpak repo before users get the update (see [Maintenance](MAINTENANCE.md)).
 
 ## Common reasons for rejection
 

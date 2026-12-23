@@ -9,26 +9,36 @@ Quick reference for publishing to Flatstore.
 - Build and sign are separate steps. Every build invalidates signatures.
 - Submodule app pointers update daily on `main`; building and publishing still require a manual check.
 
-## Publish or update an app
+## After a PR is merged (run on your local PC)
+
+Merging only changes the manifest in Git — it does **not** publish the app. Run these from a trusted local checkout (with your GPG key available). Replace `<app-id>` and `<GPG_KEY_ID>` (this repo uses `DFF38A9A74FD3A8F`).
 
 ```bash
+# 0. Get the merged changes (and submodules, if any)
+git pull --recurse-submodules
+
 # 1. Validate (safe, no build commands run)
 python3 scripts/validate_manifests.py apps
 
-# 2. Build each app into ./repo (runs manifest build commands)
+# 2. Build the changed app into ./repo (runs manifest build commands)
 ./scripts/build-app.sh apps/<app-id>/<app-id>.yml
 
 # 3. Sign all ref tips + summary, then verify
 ./scripts/sign-repo.sh <GPG_KEY_ID>
 ./scripts/verify-repo.sh <GPG_KEY_ID>
 
-# 4. Generate the site catalog and stage files into repo/
+# 4. Regenerate the website catalog and stage files into repo/
 python3 scripts/generate-catalog.py
 ./scripts/stage-site.sh
 ./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://flatstore.onrender.com
 ```
 
-Upload the contents of `repo/` to your static host. Users update with `flatpak update`.
+Then upload the contents of `repo/` to your static host. Users get the update with `flatpak update`.
+
+**Notes:**
+- Rebuilding rewrites refs/summary, so signatures are invalidated — always run `sign-repo.sh` after every build.
+- To publish multiple apps (or after a fresh `rm -rf repo`), run step 2 once per app before signing, then sign once.
+- `repo/` is local build output (gitignored). Never upload an unsigned `repo/`.
 
 ## Test locally
 
