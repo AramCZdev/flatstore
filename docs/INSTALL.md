@@ -15,7 +15,7 @@ flatpak --version
 ## Add the repository
 
 ```bash
-flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
+flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
 ```
 
 The `.flatpakrepo` file is a small INI-style config that tells Flatpak:

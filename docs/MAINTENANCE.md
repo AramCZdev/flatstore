@@ -25,7 +25,7 @@ python3 scripts/validate_manifests.py apps
 # 4. Generate the site catalog and stage files into repo/
 python3 scripts/generate-catalog.py
 ./scripts/stage-site.sh
-./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://flatstore.aramcz.is-a.dev
+./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://flatstore.onrender.com
 ```
 
 Upload the contents of `repo/` to your static host. Users update with `flatpak update`.

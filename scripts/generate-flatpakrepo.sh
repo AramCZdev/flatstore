@@ -3,7 +3,7 @@
 #
 # A .flatpakrepo file is a small INI config that tells Flatpak where the repo
 # is and which GPG public key to trust. Users can add the repo with one URL:
-#   flatpak remote-add --if-not-exists flatstore https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo
+#   flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
 #
 # This script embeds the PUBLIC key only (base64). Never embed a private key.
 #
@@ -13,7 +13,7 @@
 set -euo pipefail
 
 KEY_ID="${1:-}"
-BASE_URL="${2:-${BASE_URL:-https://flatstore.aramcz.is-a.dev}}"
+BASE_URL="${2:-${BASE_URL:-https://flatstore.onrender.com}}"
 REPO_DIR="${REPO_DIR:-repo}"
 TITLE="${TITLE:-Flatstore}"
 HOMEPAGE="${HOMEPAGE:-https://flatstore.onrender.com}"

@@ -5,7 +5,7 @@
  * no uploads, no auth, no dynamic templating.
  *
  * Expected R2 binding: REPO_BUCKET
- * Route: flatstore.aramcz.is-a.dev/*
+ * Route: flatstore.onrender.com/*
  */
 
 export default {

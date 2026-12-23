@@ -213,7 +213,7 @@ Fully AI-generated apps are not allowed: you must understand, review, and test w
 1. CI runs safe validation (no builds, no secrets).
 2. A maintainer reviews the source origin, license, permissions, OARS metadata, and PR disclosure.
 3. Only after approval does a maintainer build the app in an isolated environment, sign the OSTree repository, regenerate the website catalog, and upload the signed repository.
-4. Users install it with the standard Flatpak CLI from `https://flatstore.aramcz.is-a.dev/flatstore.flatpakrepo`.
+4. Users install it with the standard Flatpak CLI from `https://flatstore.onrender.com/flatstore.flatpakrepo`.
 
 ## 9. Updating an app
 
