@@ -135,6 +135,20 @@ def validate_manifest(path: Path) -> list[str]:
     return errors
 
 
+def is_app_manifest(path: Path) -> bool:
+    """Only accept apps/<app-id>/<app-id>.(yml|yaml|json) as app manifests.
+
+    App directories may contain supporting files or be git submodules with
+    their own workflows and data files; those are not Flatstore manifests.
+    """
+    return (
+        path.is_file()
+        and path.suffix in SUPPORTED_SUFFIXES
+        and path.parent.name == path.stem
+        and bool(APP_ID_RE.match(path.stem))
+    )
+
+
 def discover_manifests(paths: list[str]) -> list[Path]:
     """Resolve CLI arguments into a list of manifest files to check."""
     if paths:
@@ -144,7 +158,7 @@ def discover_manifests(paths: list[str]) -> list[Path]:
             if p.is_dir():
                 files.extend(sorted(
                     child for child in p.rglob("*")
-                    if child.is_file() and child.suffix in SUPPORTED_SUFFIXES
+                    if is_app_manifest(child)
                 ))
             else:
                 files.append(p)
@@ -155,7 +169,7 @@ def discover_manifests(paths: list[str]) -> list[Path]:
         return []
     return sorted(
         child for child in apps_dir.rglob("*")
-        if child.is_file() and child.suffix in SUPPORTED_SUFFIXES
+        if is_app_manifest(child)
     )
 
 

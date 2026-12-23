@@ -1,0 +1,3 @@
+[submodule "apps/org.chromium.Chromium"]
+	path = apps/org.chromium.Chromium
+	url = https://github.com/AramCZdev/org.chromium.Chromium.git
