@@ -30,7 +30,7 @@ python3 scripts/validate_manifests.py apps
 # 4. Regenerate the website catalog and stage files into repo/
 python3 scripts/generate-catalog.py
 ./scripts/stage-site.sh
-./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://flatstore.onrender.com
+./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev
 ```
 
 Then upload the contents of `repo/` to your static host. Users get the update with `flatpak update`.

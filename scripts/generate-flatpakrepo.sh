@@ -13,7 +13,7 @@
 set -euo pipefail
 
 KEY_ID="${1:-}"
-BASE_URL="${2:-${BASE_URL:-https://flatstore.onrender.com}}"
+BASE_URL="${2:-${BASE_URL:-https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev}}"
 REPO_DIR="${REPO_DIR:-repo}"
 TITLE="${TITLE:-Flatstore}"
 HOMEPAGE="${HOMEPAGE:-https://flatstore.onrender.com}"
