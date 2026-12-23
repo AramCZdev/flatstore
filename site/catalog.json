@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:40:49Z",
+  "generated_at": "2026-12-23T16:50:58Z",
   "source": {
     "ostree_repo": "repo",
     "appstream_ref": "appstream/x86_64"
@@ -75,6 +75,134 @@
       "featured_rank": null,
       "added": "2026-12-04",
       "updated": "2026-12-04",
+      "downloads": 0
+    },
+    {
+      "id": "org.chromium.Chromium",
+      "name": "Chromium Web Browser",
+      "summary": "The web browser from Chromium project",
+      "description_html": "\n      <p>Chromium is an open-source browser project that aims to build a safer, faster, and more stable\n      way to experience the web.</p>\n      <p>We invite you to join our effort to build a powerful platform for developing a new generation\n      of web applications.</p>\n    ",
+      "developer": "The Chromium Authors",
+      "license": "BSD-3-Clause and LGPL-2.1+ and Apache-2.0 and IJG and MIT and GPL-2.0+ and ISC and OpenSSL and (MPL-1.1 or GPL-2.0 or LGPL-2.0)",
+      "categories": [
+        "Network",
+        "WebBrowser"
+      ],
+      "urls": {
+        "homepage": "https://www.chromium.org/Home"
+      },
+      "icon": "icons/128x128/org.chromium.Chromium.png",
+      "metadata": "metadata/org.chromium.Chromium.appdata.xml",
+      "screenshots": [
+        {
+          "url": "https://www.gstatic.com/chrome/appstream/chrome-2.png",
+          "width": 1600,
+          "height": 900,
+          "type": "default"
+        }
+      ],
+      "releases": [
+        {
+          "version": "159.0.8154.112",
+          "date": "2026-12-17",
+          "type": "stable",
+          "description_html": ""
+        },
+        {
+          "version": "159.0.8154.107",
+          "date": "2026-12-15",
+          "type": "stable",
+          "description_html": ""
+        },
+        {
+          "version": "159.0.8154.58",
+          "date": "2026-12-08",
+          "type": "stable",
+          "description_html": ""
+        },
+        {
+          "version": "158.0.8127.107",
+          "date": "2026-12-01",
+          "type": "stable",
+          "description_html": ""
+        }
+      ],
+      "content_rating": {
+        "social-chat": "mild",
+        "social-info": "mild",
+        "language-profanity": "moderate",
+        "language-inappropriate": "moderate",
+        "violence-realistic": "moderate",
+        "sex-explicit": "moderate",
+        "fear": "mild",
+        "money-purchasing": "mild"
+      },
+      "rating_source": "publisher",
+      "default_age": "",
+      "bundle": {
+        "ref": "app/org.chromium.Chromium/x86_64/stable",
+        "runtime": "org.freedesktop.Platform/x86_64/26.08",
+        "sdk": "org.freedesktop.Sdk/x86_64/26.08"
+      },
+      "permissions": [
+        {
+          "flag": "--share=ipc",
+          "description": "Access to inter-process communication (IPC)."
+        },
+        {
+          "flag": "--share=network",
+          "description": "Shares the host network namespace with the sandbox."
+        },
+        {
+          "flag": "--socket=x11",
+          "description": "Access to the X11 display server."
+        },
+        {
+          "flag": "--socket=wayland",
+          "description": "Access to the Wayland display server."
+        },
+        {
+          "flag": "--socket=pulseaudio",
+          "description": "Access to audio through PulseAudio."
+        },
+        {
+          "flag": "--socket=cups",
+          "description": "Access to the cups session socket."
+        },
+        {
+          "flag": "--device=all",
+          "description": "Access to the host all device subsystem."
+        },
+        {
+          "flag": "--filesystem=home",
+          "description": "Access to the filesystem path: home."
+        },
+        {
+          "flag": "--system-talk-name=org.freedesktop.UPower",
+          "description": "Requests an additional Flatpak permission: --system-talk-name=org.freedesktop.UPower"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.FileManager1",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.FileManager1"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.Notifications",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.Notifications"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.ScreenSaver",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.ScreenSaver"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.secrets",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.secrets"
+        }
+      ],
+      "featured": false,
+      "community": false,
+      "featured_rank": null,
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
       "downloads": 0
     },
     {

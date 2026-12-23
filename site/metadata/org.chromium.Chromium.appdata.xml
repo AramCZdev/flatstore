@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<components version="0.8" origin="flatpak">
+  <component type="desktop-application">
+    <id>org.chromium.Chromium</id>
+    <name>Chromium Web Browser</name>
+    <summary>The web browser from Chromium project</summary>
+    <project_license>BSD-3-Clause and LGPL-2.1+ and Apache-2.0 and IJG and MIT and GPL-2.0+ and ISC and OpenSSL and (MPL-1.1 or GPL-2.0 or LGPL-2.0)</project_license>
+    <description>
+      <p>Chromium is an open-source browser project that aims to build a safer, faster, and more stable
+      way to experience the web.</p>
+      <p>We invite you to join our effort to build a powerful platform for developing a new generation
+      of web applications.</p>
+    </description>
+    <developer>
+      <name>The Chromium Authors</name>
+    </developer>
+    <launchable type="desktop-id">org.chromium.Chromium.desktop</launchable>
+    <icon type="cached" width="48" height="48">org.chromium.Chromium.png</icon>
+    <icon type="cached" width="64" height="64">org.chromium.Chromium.png</icon>
+    <icon type="cached" width="128" height="128">org.chromium.Chromium.png</icon>
+    <icon type="stock">org.chromium.Chromium</icon>
+    <url type="homepage">https://www.chromium.org/Home</url>
+    <categories>
+      <category>Network</category>
+      <category>WebBrowser</category>
+    </categories>
+    <provides>
+      <mediatype>application/pdf</mediatype>
+      <mediatype>application/rdf+xml</mediatype>
+      <mediatype>application/rss+xml</mediatype>
+      <mediatype>application/xhtml+xml</mediatype>
+      <mediatype>application/xhtml_xml</mediatype>
+      <mediatype>application/xml</mediatype>
+      <mediatype>image/gif</mediatype>
+      <mediatype>image/jpeg</mediatype>
+      <mediatype>image/png</mediatype>
+      <mediatype>image/webp</mediatype>
+      <mediatype>text/html</mediatype>
+      <mediatype>text/xml</mediatype>
+      <mediatype>x-scheme-handler/http</mediatype>
+      <mediatype>x-scheme-handler/https</mediatype>
+    </provides>
+    <screenshots>
+      <screenshot type="default">
+        <image type="source" width="1600" height="900">https://www.gstatic.com/chrome/appstream/chrome-2.png</image>
+      </screenshot>
+    </screenshots>
+    <keywords>
+      <keyword>chrome</keyword>
+      <keyword>internet</keyword>
+      <keyword>google</keyword>
+    </keywords>
+    <releases>
+      <release type="stable" version="159.0.8154.112" timestamp="1797465600" />
+      <release type="stable" version="159.0.8154.107" timestamp="1797292800" />
+      <release type="stable" version="159.0.8154.58" timestamp="1796688000" />
+      <release type="stable" version="158.0.8127.107" timestamp="1796083200" />
+    </releases>
+    <content_rating type="oars-1.1">
+      <content_attribute id="social-chat">mild</content_attribute>
+      <content_attribute id="social-info">mild</content_attribute>
+      <content_attribute id="language-profanity">moderate</content_attribute>
+      <content_attribute id="language-inappropriate">moderate</content_attribute>
+      <content_attribute id="violence-realistic">moderate</content_attribute>
+      <content_attribute id="sex-explicit">moderate</content_attribute>
+      <content_attribute id="fear">mild</content_attribute>
+      <content_attribute id="money-purchasing">mild</content_attribute>
+    </content_rating>
+    <bundle type="flatpak" runtime="org.freedesktop.Platform/x86_64/26.08" sdk="org.freedesktop.Sdk/x86_64/26.08">app/org.chromium.Chromium/x86_64/stable</bundle>
+  </component>
+</components>
