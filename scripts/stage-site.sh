@@ -28,7 +28,7 @@ echo "==> Staging website files into $REPO_DIR"
 # Replace only website assets owned by Flatstore. Never touch OSTree files.
 rm -rf "$REPO_DIR/icons" "$REPO_DIR/metadata"
 
-for file in index.html styles.css app.js catalog.json apps-meta.json stats.json privacy.html; do
+for file in index.html styles.css app.js catalog.json apps-meta.json stats.json privacy.html flatstore.flatpakrepo; do
   if [ -f "$SITE_DIR/$file" ]; then
     cp "$SITE_DIR/$file" "$REPO_DIR/$file"
   fi
