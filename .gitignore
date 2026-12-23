@@ -19,3 +19,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Local R2 upload credentials (NEVER commit)
+.r2.env
