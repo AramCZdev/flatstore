@@ -5,13 +5,13 @@ Quick reference for publishing to Flatstore.
 ## Rules
 
 - Build and sign **only reviewed manifests**. `validate_manifests.py` parses data only; `flatpak-builder` runs build commands.
-- Never put the private GPG key in Git or GitHub Actions.
+- Never put the private GPG key or `.r2.env` in Git or GitHub Actions.
 - Build and sign are separate steps. Every build invalidates signatures.
 - Submodule app pointers update daily on `main`; building and publishing still require a manual check.
 
 ## After a PR is merged (run on your local PC)
 
-Merging only changes the manifest in Git — it does **not** publish the app. Run these from a trusted local checkout (with your GPG key available). Replace `<app-id>` and `<GPG_KEY_ID>` (this repo uses `DFF38A9A74FD3A8F`).
+Merging only changes the manifest in Git — it does **not** publish the app. Run these from a trusted local checkout (with your GPG key and `.r2.env` available). Replace `<app-id>` and `<GPG_KEY_ID>` (this repo uses `DFF38A9A74FD3A8F`).
 
 ```bash
 # 0. Get the merged changes (and submodules, if any)
@@ -31,14 +31,33 @@ python3 scripts/validate_manifests.py apps
 python3 scripts/generate-catalog.py
 ./scripts/stage-site.sh
 ./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev
+
+# 5. Upload the signed repo to R2 (reads credentials from .r2.env)
+./scripts/upload-r2.sh
 ```
 
-Then upload the contents of `repo/` to your static host. Users get the update with `flatpak update`.
+Then commit and push the updated `site/` files so Render deploys the website/catalog:
+
+```bash
+git add site/
+git commit -m "Publish <app-id> update"
+git push
+```
+
+Users get the update with `flatpak update`.
 
 **Notes:**
 - Rebuilding rewrites refs/summary, so signatures are invalidated — always run `sign-repo.sh` after every build.
 - To publish multiple apps (or after a fresh `rm -rf repo`), run step 2 once per app before signing, then sign once.
-- `repo/` is local build output (gitignored). Never upload an unsigned `repo/`.
+- `repo/` is local build output (gitignored). The upload script refuses unsigned repos; never upload an unsigned `repo/`.
+
+## One-time R2 setup
+
+```bash
+# install rclone, then create local credentials (gitignored)
+cp .r2.env.example .r2.env
+# fill in R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+```
 
 ## Test locally
 
@@ -57,4 +76,5 @@ flatpak --user remote-ls flatstore-local
 
 ## Hosting
 
-The website (`site/`) and the signed OSTree repo (`repo/`) are separate static uploads. See [HOSTING_RENDER.md](HOSTING_RENDER.md). Never upload an unsigned `repo/`.
+- **Website** (`site/`): served by Render from Git (`rootDir: site`). Push `site/` changes to deploy.
+- **Flatpak repo** (`repo/`): signed locally and uploaded to Cloudflare R2 via `./scripts/upload-r2.sh`. Never commit or upload an unsigned repo.
