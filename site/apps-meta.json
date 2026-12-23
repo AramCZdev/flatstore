@@ -7,6 +7,10 @@
     "ai.isan.aramgpt": {
       "featured": true,
       "community": false
+    },
+    "org.chromium.Chromium": {
+      "featured": false,
+      "community": true
     }
   }
 }

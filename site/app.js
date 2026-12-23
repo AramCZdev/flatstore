@@ -380,7 +380,7 @@ function openAppById(appId) {
       <span><strong>Downloads:</strong> ${Number(app.downloads) > 0 ? escapeHtml(String(app.downloads)) : "Not counted"}</span>
     </div>
 
-    <p>${categoryBadges(app)} ${app.featured ? '<span class="badge">Featured</span>' : ""}</p>
+    <p>${categoryBadges(app)} ${app.featured ? '<span class="badge">Featured</span>' : ""} ${app.community ? '<span class="badge community-badge">Community maintained</span>' : ""}</p>
 
     <div class="detail-section">
       <h3>Description</h3>
