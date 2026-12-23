@@ -46,6 +46,13 @@ DefaultBranch=${BRANCH}
 GPGKey=${GPG_KEY_B64}
 EOF
 
+# Keep the website copy in sync (Render publishes site/).
+SITE_DIR="${SITE_DIR:-site}"
+if [ -d "$SITE_DIR" ]; then
+  cp "$OUT_FILE" "$SITE_DIR/flatstore.flatpakrepo"
+  echo "Wrote $SITE_DIR/flatstore.flatpakrepo"
+fi
+
 echo "Wrote $OUT_FILE"
 echo "  Url: $BASE_URL"
 echo "  Key: $KEY_ID (public key embedded)"
