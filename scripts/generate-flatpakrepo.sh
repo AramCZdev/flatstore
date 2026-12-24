@@ -2,8 +2,10 @@
 # Generate the .flatpakrepo file for Flatstore.
 #
 # A .flatpakrepo file is a small INI config that tells Flatpak where the repo
-# is and which GPG public key to trust. Users can add the repo with one URL:
+# is and which GPG public key to trust. Users add it from the Render website:
 #   flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
+# Its Url= points to the signed repository hosted on Cloudflare R2
+# (default: https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev).
 #
 # This script embeds the PUBLIC key only (base64). Never embed a private key.
 #

@@ -75,5 +75,5 @@ flatpak --user remote-ls flatstore-local
 
 ## Hosting
 
-- **Website** (`site/`): served by Render from Git (`rootDir: site`). Push `site/` changes to deploy.
-- **Flatpak repo and app files** (`repo/`): signed locally and uploaded to Cloudflare R2 via `./scripts/upload-r2.sh`. Never commit or upload an unsigned repo.
+- **Website and `.flatpakrepo`** (`site/`): served by Render from Git (`rootDir: site`) at `https://flatstore.onrender.com/`. Push `site/` changes to deploy.
+- **Flatpak repo and app files** (`repo/`): signed locally and uploaded to Cloudflare R2 via `./scripts/upload-r2.sh`, served at `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`. Never commit or upload an unsigned repo.

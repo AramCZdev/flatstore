@@ -51,12 +51,18 @@ export RCLONE_CONFIG_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
 export RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
 export RCLONE_CONFIG_R2_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
 
-# Quick sanity check: don't upload an unsigned repo by accident.
-if [ ! -f "$REPO_DIR/summary.sig" ] || [ ! -f "$REPO_DIR/summary.idx.sig" ]; then
-  echo "Refusing to upload: $REPO_DIR is missing summary signatures." >&2
-  echo "Run ./scripts/sign-repo.sh <GPG_KEY_ID> first." >&2
-  exit 1
-fi
+# Quick sanity check: don't upload an incomplete or unsigned repo by accident.
+for file in summary summary.idx summary.sig summary.idx.sig; do
+  if [ ! -s "$REPO_DIR/$file" ]; then
+    echo "Refusing to upload: $REPO_DIR/$file is missing or empty." >&2
+    if [[ "$file" == *.sig ]]; then
+      echo "Run ./scripts/sign-repo.sh <GPG_KEY_ID> first." >&2
+    else
+      echo "Build/update the OSTree repository before uploading." >&2
+    fi
+    exit 1
+  fi
+done
 
 echo "==> Uploading $REPO_DIR/ to r2:$R2_BUCKET (signed repo contents)"
 rclone sync "$REPO_DIR/" "r2:$R2_BUCKET/" \
@@ -65,6 +71,13 @@ rclone sync "$REPO_DIR/" "r2:$R2_BUCKET/" \
   --fast-list \
   --transfers 16 \
   --checkers 32
+
+for file in summary summary.idx summary.sig summary.idx.sig; do
+  if ! rclone lsf "r2:$R2_BUCKET/$file" >/dev/null 2>&1; then
+    echo "Upload check failed: R2 is missing $file." >&2
+    exit 1
+  fi
+done
 
 echo
 echo "Upload complete. Verify:"

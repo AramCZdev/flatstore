@@ -5,8 +5,9 @@
 > [!NOTE]
 > Flatstore is in pre-release. Expect bugs
 
-- **Repository URL:** `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev/flatstore.flatpakrepo`
-- **Website:** `https://flatstore.onrender.com/`
+- **Website (Render):** `https://flatstore.onrender.com/`
+- **Remote config:** `https://flatstore.onrender.com/flatstore.flatpakrepo`
+- **Flatpak repository (Cloudflare R2):** `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`
 
 ## Install
 

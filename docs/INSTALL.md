@@ -18,9 +18,15 @@ flatpak --version
 flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
 ```
 
-The `.flatpakrepo` file is a small INI-style config that tells Flatpak:
+If you already added Flatstore before its repository moved to R2, update the existing system remote (the `--if-not-exists` command above does not change an existing remote's URL):
+
+```bash
+sudo flatpak remote-modify --system --url=https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev flatstore
+```
+
+The `.flatpakrepo` file is hosted on the Render website (`https://flatstore.onrender.com/`) and points Flatpak at the signed repository hosted on Cloudflare R2 (`https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`). It is a small INI-style config that tells Flatpak:
 - the remote name/title
-- the repository `Url`
+- the repository `Url` (the R2 URL above)
 - optional `Homepage`/`DefaultBranch`
 - `GPGKey=` (base64-encoded public key) so Flatpak can verify signatures
 
