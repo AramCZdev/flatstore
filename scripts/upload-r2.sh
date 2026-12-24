@@ -80,5 +80,12 @@ for file in summary summary.idx summary.sig summary.idx.sig; do
 done
 
 echo
+PUBLIC_URL="${R2_PUBLIC_URL:-https://<your-public-r2-url>}"
+PUBLIC_URL="${PUBLIC_URL%/}"
+case "$PUBLIC_URL" in
+  http://*|https://*) ;;
+  *) PUBLIC_URL="https://$PUBLIC_URL" ;;
+esac
+
 echo "Upload complete. Verify:"
-echo "  curl -I ${R2_PUBLIC_URL:-https://<your-public-r2-url>}/summary.idx"
+echo "  curl -I $PUBLIC_URL/summary.idx"
