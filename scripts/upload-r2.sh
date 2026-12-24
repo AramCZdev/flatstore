@@ -67,25 +67,25 @@ done
 # OSTree objects are content-addressed and never change: cache them for a year
 # at Cloudflare's edge so app installs/downloads are fast. Set R2_REFRESH_HEADERS=1
 # once to rewrite Cache-Control on objects uploaded before these headers existed.
-OBJECT_FLAGS=(--progress --checksum --fast-list --transfers 16 --checkers 32)
+REFRESH_FLAGS=()
 if [ "${R2_REFRESH_HEADERS:-0}" = "1" ]; then
-  OBJECT_FLAGS+=(--ignore-times)
+  REFRESH_FLAGS=(--ignore-times)
 fi
 
-echo "==> Uploading $REPO_DIR/objects/ to r2:$R2_BUCKET/objects/ (immutable, long cache)"
-rclone sync "$REPO_DIR/objects/" "r2:$R2_BUCKET/objects/" \
-  --header "Cache-Control: public, max-age=31536000, immutable" \
-  "${OBJECT_FLAGS[@]}"
+if [ "${R2_SKIP_OBJECTS:-0}" != "1" ]; then
+  echo "==> Uploading $REPO_DIR/objects/ to r2:$R2_BUCKET/objects/ (immutable, long cache)"
+  rclone sync "$REPO_DIR/objects/" "r2:$R2_BUCKET/objects/" \
+    --header "Cache-Control: public, max-age=31536000, immutable" \
+    --progress --checksum --fast-list --transfers 16 --checkers 32 \
+    "${REFRESH_FLAGS[@]}"
+fi
 
 echo "==> Uploading website + OSTree metadata to r2:$R2_BUCKET/ (short cache)"
 rclone sync "$REPO_DIR/" "r2:$R2_BUCKET/" \
   --exclude "objects/**" \
   --header "Cache-Control: public, max-age=60, must-revalidate" \
-  --progress \
-  --checksum \
-  --fast-list \
-  --transfers 16 \
-  --checkers 32
+  --progress --checksum --fast-list --transfers 16 --checkers 32 \
+  "${REFRESH_FLAGS[@]}"
 
 for file in summary summary.idx summary.sig summary.idx.sig; do
   if ! rclone lsf "r2:$R2_BUCKET/$file" >/dev/null 2>&1; then
