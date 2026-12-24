@@ -27,23 +27,24 @@ python3 scripts/validate_manifests.py apps
 ./scripts/sign-repo.sh <GPG_KEY_ID>
 ./scripts/verify-repo.sh <GPG_KEY_ID>
 
-# 4. Regenerate the website catalog and generate the R2 repository config
+# 4. Regenerate the website catalog and stage files into repo/
 python3 scripts/generate-catalog.py
-./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev
+./scripts/stage-site.sh
+./scripts/generate-flatpakrepo.sh <GPG_KEY_ID> https://flatstore.purplecontroller.com
 
-# 5. Upload the signed repo to R2 (reads credentials from .r2.env)
+# 5. Upload the signed repo (website + Flatpak repo) to R2 (reads .r2.env)
 ./scripts/upload-r2.sh
 ```
 
-Commit and push the updated `site/` catalog files so Render deploys the website. The R2 upload in step 5 publishes the signed Flatpak repository and app files:
+Step 5 publishes the website, `.flatpakrepo`, and signed OSTree repo at `https://flatstore.purplecontroller.com`. Users get the update with `flatpak update`.
+
+Commit and push the updated `site/` files so Git stays in sync with what is published:
 
 ```bash
 git add site/
 git commit -m "Publish <app-id> update"
 git push
 ```
-
-Users get the update with `flatpak update`.
 
 **Notes:**
 - Rebuilding rewrites refs/summary, so signatures are invalidated — always run `sign-repo.sh` after every build.
@@ -52,8 +53,11 @@ Users get the update with `flatpak update`.
 
 ## One-time R2 setup
 
+1. In Cloudflare: **R2 → bucket `flatstore` → Settings → Custom domains → Connect domain** → `flatstore.purplecontroller.com`. Cloudflare sets up DNS and HTTPS automatically.
+2. Create an R2 API token with **Object Read & Write** scoped to the bucket (R2 → Overview → Manage R2 API Tokens), and note your Account ID and bucket name.
+3. Install `rclone` and create local credentials (gitignored):
+
 ```bash
-# install rclone, then create local credentials (gitignored)
 cp .r2.env.example .r2.env
 # fill in R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
 ```
@@ -75,5 +79,5 @@ flatpak --user remote-ls flatstore-local
 
 ## Hosting
 
-- **Website and `.flatpakrepo`** (`site/`): served by Render from Git (`rootDir: site`) at `https://flatstore.onrender.com/`. Push `site/` changes to deploy.
-- **Flatpak repo and app files** (`repo/`): signed locally and uploaded to Cloudflare R2 via `./scripts/upload-r2.sh`, served at `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`. Never commit or upload an unsigned repo.
+- Everything (website, `.flatpakrepo`, signed Flatpak repo, app files) is served from Cloudflare R2 at `https://flatstore.purplecontroller.com/`. See [HOSTING_RENDER.md](HOSTING_RENDER.md).
+- `./scripts/upload-r2.sh` uploads the signed `repo/` contents; no Render or VPS is required.

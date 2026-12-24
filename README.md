@@ -5,14 +5,14 @@
 > [!NOTE]
 > Flatstore is in pre-release. Expect bugs
 
-- **Website (Render):** `https://flatstore.onrender.com/`
-- **Remote config:** `https://flatstore.onrender.com/flatstore.flatpakrepo`
-- **Flatpak repository (Cloudflare R2):** `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`
+- **Website:** `https://flatstore.purplecontroller.com/`
+- **Remote config:** `https://flatstore.purplecontroller.com/flatstore.flatpakrepo`
+- **Flatpak repository:** `https://flatstore.purplecontroller.com` (hosted on Cloudflare R2)
 
 ## Install
 
 ```bash
-flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
+flatpak remote-add --if-not-exists flatstore https://flatstore.purplecontroller.com/flatstore.flatpakrepo
 flatpak install flatstore com.purplecontroller.helljump
 flatpak install flatstore ai.isan.aramgpt
 ```

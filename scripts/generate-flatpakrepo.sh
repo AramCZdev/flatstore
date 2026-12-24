@@ -2,10 +2,8 @@
 # Generate the .flatpakrepo file for Flatstore.
 #
 # A .flatpakrepo file is a small INI config that tells Flatpak where the repo
-# is and which GPG public key to trust. Users add it from the Render website:
-#   flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
-# Its Url= points to the signed repository hosted on Cloudflare R2
-# (default: https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev).
+# is and which GPG public key to trust. Users add it with one URL:
+#   flatpak remote-add --if-not-exists flatstore https://flatstore.purplecontroller.com/flatstore.flatpakrepo
 #
 # This script embeds the PUBLIC key only (base64). Never embed a private key.
 #
@@ -15,10 +13,10 @@
 set -euo pipefail
 
 KEY_ID="${1:-}"
-BASE_URL="${2:-${BASE_URL:-https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev}}"
+BASE_URL="${2:-${BASE_URL:-https://flatstore.purplecontroller.com}}"
 REPO_DIR="${REPO_DIR:-repo}"
 TITLE="${TITLE:-Flatstore}"
-HOMEPAGE="${HOMEPAGE:-https://flatstore.onrender.com}"
+HOMEPAGE="${HOMEPAGE:-https://flatstore.purplecontroller.com}"
 COMMENT="${COMMENT:-Independent Flatpak repository by Purple Controller / AramCZ}"
 BRANCH="${BRANCH:-stable}"
 OUT_FILE="${REPO_DIR}/flatstore.flatpakrepo"
@@ -48,7 +46,7 @@ DefaultBranch=${BRANCH}
 GPGKey=${GPG_KEY_B64}
 EOF
 
-# Keep the website copy in sync (Render publishes site/).
+# Keep the website copy in sync (site/ is staged into repo/ for upload).
 SITE_DIR="${SITE_DIR:-site}"
 if [ -d "$SITE_DIR" ]; then
   cp "$OUT_FILE" "$SITE_DIR/flatstore.flatpakrepo"

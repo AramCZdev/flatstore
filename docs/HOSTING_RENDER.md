@@ -1,10 +1,15 @@
 # Hosting
 
-Flatstore uses two hosts:
+Flatstore's website, `.flatpakrepo` file, signed OSTree repository, and app files are all served from one URL:
 
-1. **Website** (`site/`): HTML, CSS, JavaScript, catalog JSON, and metadata are served by Render from Git using [`render.yaml`](../render.yaml). The public website is `https://flatstore.onrender.com/`.
-2. **Flatpak repository and app storage** (`repo/`): built and signed locally, then uploaded to Cloudflare R2. The public repository URL is `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`.
+**`https://flatstore.purplecontroller.com/`**
 
-The `.flatpakrepo` file (`https://flatstore.onrender.com/flatstore.flatpakrepo`) is served with the website on Render and its `Url=` field points Flatpak clients to the R2 repository at `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`. See [MAINTENANCE.md](MAINTENANCE.md) for publishing steps.
+Everything is static and hosted on **Cloudflare R2** (bucket `flatstore`) using the custom domain `flatstore.purplecontroller.com` attached to that bucket. No servers, Workers, or Render deployment are required — your PC only needs to be online when you publish.
 
-Keep signing local: never put the GPG private key or `.r2.env` in Git, R2, or GitHub Actions.
+- `site/` contains the website source (HTML, CSS, JS, generated catalog/metadata/icons) and `flatstore.flatpakrepo`.
+- `repo/` is generated locally: it contains staged website files plus the signed OSTree repository (`summary`, `summary.idx`, `objects/`, etc.). Signing is done locally with GPG before upload.
+- `./scripts/upload-r2.sh` uploads the contents of `repo/` to the R2 bucket, publishing the website and the Flatpak repo together.
+
+The `.flatpakrepo` file (`https://flatstore.purplecontroller.com/flatstore.flatpakrepo`) has `Url=https://flatstore.purplecontroller.com` and embeds only the public GPG key.
+
+Keep signing local: never put the GPG private key or `.r2.env` in Git, R2, or GitHub Actions. See [MAINTENANCE.md](MAINTENANCE.md) for publishing steps.

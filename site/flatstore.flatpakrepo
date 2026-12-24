@@ -1,7 +1,7 @@
 [Flatpak Repo]
 Title=Flatstore
-Url=https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev
-Homepage=https://flatstore.onrender.com
+Url=https://flatstore.purplecontroller.com
+Homepage=https://flatstore.purplecontroller.com
 Comment=Independent Flatpak repository by Purple Controller / AramCZ
 Description=Independent Flatpak repository by Purple Controller / AramCZ
 DefaultBranch=stable

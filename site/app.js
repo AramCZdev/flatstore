@@ -23,7 +23,7 @@ const closeDialogButton = document.getElementById("close-dialog");
 const installDialog = document.getElementById("install-dialog");
 const installDialogContent = document.getElementById("install-dialog-content");
 const closeInstallDialogButton = document.getElementById("close-install-dialog");
-const REPO_FILE_URL = "https://flatstore.onrender.com/flatstore.flatpakrepo";
+const REPO_FILE_URL = "https://flatstore.purplecontroller.com/flatstore.flatpakrepo";
 
 function escapeHtml(value) {
   return String(value ?? "")

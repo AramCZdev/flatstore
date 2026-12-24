@@ -15,18 +15,18 @@ flatpak --version
 ## Add the repository
 
 ```bash
-flatpak remote-add --if-not-exists flatstore https://flatstore.onrender.com/flatstore.flatpakrepo
+flatpak remote-add --if-not-exists flatstore https://flatstore.purplecontroller.com/flatstore.flatpakrepo
 ```
 
-If you already added Flatstore before its repository moved to R2, update the existing system remote (the `--if-not-exists` command above does not change an existing remote's URL):
+If you already added Flatstore before it moved to `flatstore.purplecontroller.com`, update the existing system remote (the `--if-not-exists` command above does not change an existing remote's URL):
 
 ```bash
-sudo flatpak remote-modify --system --url=https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev flatstore
+sudo flatpak remote-modify --system --url=https://flatstore.purplecontroller.com flatstore
 ```
 
-The `.flatpakrepo` file is hosted on the Render website (`https://flatstore.onrender.com/`) and points Flatpak at the signed repository hosted on Cloudflare R2 (`https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`). It is a small INI-style config that tells Flatpak:
+The `.flatpakrepo` file and the signed repository are served from Cloudflare R2 at `https://flatstore.purplecontroller.com`. It is a small INI-style config that tells Flatpak:
 - the remote name/title
-- the repository `Url` (the R2 URL above)
+- the repository `Url` (`https://flatstore.purplecontroller.com`)
 - optional `Homepage`/`DefaultBranch`
 - `GPGKey=` (base64-encoded public key) so Flatpak can verify signatures
 
@@ -39,7 +39,7 @@ flatpak install flatstore com.purplecontroller.helljump
 flatpak install flatstore ai.isan.aramgpt
 ```
 
-Or browse the catalog at `https://flatstore.onrender.com/` and copy the install command from an app's details.
+Or browse the catalog at `https://flatstore.purplecontroller.com/` and copy the install command from an app's details.
 
 Run an installed app:
 

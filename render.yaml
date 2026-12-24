@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: flatstore
-    runtime: static
-    rootDir: site
-    buildCommand: echo "No build step"
-    staticPublishPath: .

@@ -213,7 +213,7 @@ Fully AI-generated apps are not allowed: you must understand, review, and test w
 1. CI runs safe validation (no builds, no secrets).
 2. A maintainer reviews the source origin, license, permissions, OARS metadata, and PR disclosure.
 3. Only after approval does a maintainer build the app in an isolated environment, sign the OSTree repository, regenerate the website catalog, and upload the signed repository.
-4. Users install it with the standard Flatpak CLI from `https://flatstore.onrender.com/flatstore.flatpakrepo`. That `.flatpakrepo` file and the website are served by Render, while the signed Flatpak repository and app files are served from Cloudflare R2 at `https://pub-ffff5c82c42b404b83336be0e132db76.r2.dev`.
+4. Users install it with the standard Flatpak CLI from `https://flatstore.purplecontroller.com/flatstore.flatpakrepo`. The website, `.flatpakrepo`, signed Flatpak repository, and app files are all served from `https://flatstore.purplecontroller.com` (Cloudflare R2).
 
 **Important:** merging a PR only adds/changes the manifest in this Git repo. It does **not** publish the app to users. A maintainer must still build, sign, regenerate the catalog, and upload the signed `repo/` (see [Maintenance](MAINTENANCE.md)). Until that is done, the app will not appear in `flatpak remote-ls` or on the website.
 
