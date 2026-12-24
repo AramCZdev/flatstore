@@ -12,8 +12,9 @@ Everything is static and hosted on **Cloudflare R2** (bucket `flatstore`) using 
 
 The `.flatpakrepo` file (`https://flatstore.purplecontroller.com/flatstore.flatpakrepo`) has `Url=https://flatstore.purplecontroller.com` and embeds only the public GPG key.
 
-Cloudflare configuration (one-time, already set up):
+Cloudflare configuration (one-time):
 - **Redirect Rule** on `purplecontroller.com`: `https://flatstore.purplecontroller.com/` (exact) → `https://flatstore.purplecontroller.com/index.html` (301), because R2 has no default index document.
+- **Cache Rule** on `purplecontroller.com`: match `(http.host eq "flatstore.purplecontroller.com")`, **Cache eligibility: Eligible for cache** (or **Cache everything**), **Edge TTL: Use Cache-Control from origin**, **Browser TTL: Respect origin**. Required because OSTree files (`.filez`, `.dirtree`, etc.) aren't in Cloudflare's default cached extensions — without it every object hits R2 origin and downloads are slow. Keep **Development Mode off** (Caching → Configuration).
 - `./scripts/upload-r2.sh` sets `Cache-Control` headers: immutable 1-year caching for `objects/*` (content-addressed OSTree objects) and 60-second caching for website/metadata files. If you ever need to re-apply headers to older objects, run `R2_REFRESH_HEADERS=1 ./scripts/upload-r2.sh` once.
 
 Keep signing local: never put the GPG private key or `.r2.env` in Git, R2, or GitHub Actions. See [MAINTENANCE.md](MAINTENANCE.md) for publishing steps.
