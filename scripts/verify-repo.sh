@@ -8,9 +8,10 @@
 #   - missing commit signatures (*.commitmeta) for app/appstream refs
 #
 # Usage:
-#   ./scripts/verify-repo.sh <GPG_KEY_ID>
-# Example:
+#   ./scripts/verify-repo.sh <GPG_KEY_ID_OR_FINGERPRINT>
+# Examples:
 #   ./scripts/verify-repo.sh DFF38A9A74FD3A8F
+#   ./scripts/verify-repo.sh DE129A87B03AD5372FF6BEC5DFF38A9A74FD3A8F
 
 set -euo pipefail
 
@@ -18,7 +19,17 @@ KEY_ID="${1:-}"
 REPO_DIR="${REPO_DIR:-repo}"
 
 if [ -z "$KEY_ID" ]; then
-  echo "Usage: $0 <GPG_KEY_ID>" >&2
+  echo "Usage: $0 <GPG_KEY_ID_OR_FINGERPRINT>" >&2
+  exit 2
+fi
+
+# `ostree summary -v` prints only the 16-character key ID, so accept either a
+# short key ID or a full 40-character fingerprint by normalizing to the last 16
+# hex characters (the key ID).
+KEY_HEX="$(printf '%s' "$KEY_ID" | tr -cd '[:xdigit:]' | tr '[:lower:]' '[:upper:]')"
+KEY_SHORT="${KEY_HEX: -16}"
+if [ "${#KEY_SHORT}" -ne 16 ]; then
+  echo "ERROR: invalid GPG key ID or fingerprint: $KEY_ID" >&2
   exit 2
 fi
 
@@ -47,10 +58,10 @@ else
   failures=$((failures + 1))
 fi
 
-if grep -q "$KEY_ID" <<<"$summary_output"; then
-  echo "    OK: summary signature uses key $KEY_ID"
+if grep -q "$KEY_SHORT" <<<"$summary_output"; then
+  echo "    OK: summary signature uses key $KEY_SHORT"
 else
-  echo "    ERROR: summary signature was not made by key $KEY_ID" >&2
+  echo "    ERROR: summary signature was not made by key $KEY_SHORT" >&2
   failures=$((failures + 1))
 fi
 
@@ -80,4 +91,4 @@ if [ "$failures" -ne 0 ]; then
 fi
 
 echo "Repository signature check passed ($ref_count ref(s))."
-echo "Also test from a client: flatpak --user remote-ls flatstore-local"
+echo "Also test from a client: flatpak --user remote-ls flatstore"
