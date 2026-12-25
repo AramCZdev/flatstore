@@ -221,10 +221,10 @@ Fully AI-generated apps are not allowed: you must understand, review, and test w
 
 1. CI runs safe validation (no builds, no secrets).
 2. A maintainer reviews the source origin, license, permissions, OARS metadata, and PR disclosure.
-3. Only after approval does a maintainer build the app in an isolated environment, sign the OSTree repository, regenerate the website catalog, and upload the signed repository.
+3. Only after approval does a maintainer merge the PR. The `Publish Flatstore` workflow then builds the new app, signs the OSTree repository, regenerates the website catalog, and uploads the signed repository to R2.
 4. Users install it with the standard Flatpak CLI from `https://flatstore.purplecontroller.com/flatstore.flatpakrepo`. The website, `.flatpakrepo`, signed Flatpak repository, and app files are all served from `https://flatstore.purplecontroller.com` (Cloudflare R2).
 
-**Important:** merging a PR only adds/changes the manifest in this Git repo. It does **not** publish the app to users. A maintainer must still build, sign, regenerate the catalog, and upload the signed `repo/` (see [Maintenance](MAINTENANCE.md)). Until that is done, the app will not appear in `flatpak remote-ls` or on the website.
+**Important:** merging a PR triggers the publishing workflow automatically (see [Maintenance](MAINTENANCE.md)). Until the workflow finishes, the app will not appear in `flatpak remote-ls` or on the website.
 
 ## 9. Updating an app
 
@@ -232,7 +232,7 @@ Updates follow the **same PR and review process** as new submissions. Bump the v
 
 You can also use a **git submodule** under `apps/` to track an upstream packaging repo, but this is **not recommended** and can make the review process stricter (maintainers will review the exact upstream diff, provenance, and pinning). It does not bypass PR/review or publishing.
 
-After the PR is merged, a maintainer still has to rebuild, re-sign, and upload the Flatpak repo before users get the update (see [Maintenance](MAINTENANCE.md)).
+After the PR is merged, the `Publish Flatstore` workflow rebuilds, re-signs, and uploads the Flatpak repo before users get the update (see [Maintenance](MAINTENANCE.md)).
 
 ## Common reasons for rejection
 

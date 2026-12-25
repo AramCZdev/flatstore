@@ -8,19 +8,19 @@ All app manifest updates — including routine version bumps, checksum changes, 
 
 **Exception (source pointer only):** app packaging kept in git submodules under `apps/` has its submodule pointer checked daily by `.github/workflows/update-submodules.yml` and pushed directly to `main` when upstream gains new commits. This only moves the recorded upstream commit; it does not build, sign, or publish anything. A maintainer still reviews the new upstream commits before building and signing an update to the repository.
 
-There is currently **no automatic publishing** and **no PR-free publishing channel** for any app, including apps maintained by their original developers.
+Publishing to R2 is automated **only after a reviewed PR is merged to `main`** (`.github/workflows/publish.yml`): it builds newly added apps, re-signs the repository, regenerates the website catalog, and uploads. There is still **no PR-free publishing channel** for any app, including apps maintained by their original developers.
 
 ## How to submit an update
 
 1. Update the manifest under `apps/<app-id>/<app-id>.yml` (new release URL, sha256, or metadata).
 2. Run `python3 scripts/validate_manifests.py apps` locally.
 3. Open a pull request describing what changed and fill in the pull request template, including AI usage disclosure.
-4. A maintainer reviews the diff, source origin, permissions, and metadata.
-5. After approval, a maintainer builds, signs, and publishes the updated app.
+4. A maintainer reviews the diff, source origin, permissions, and metadata, then merges the PR.
+5. The `Publish Flatstore` workflow builds, signs, and publishes the updated app to R2 automatically. A maintainer can also publish locally (see [MAINTENANCE.md](MAINTENANCE.md)).
 
 You can also track an app's packaging in a **git submodule** under `apps/`, but this is **not recommended** and can make the review process stricter (pinned commit review, provenance, and update diff review). Submodule pointer bumps still follow review before any build/sign/publish.
 
-No application is published automatically. A passing CI check is validation, not approval.
+A passing CI check is validation, not approval — only a maintainer's merge into `main` triggers publishing.
 
 ## What reviewers check on updates
 

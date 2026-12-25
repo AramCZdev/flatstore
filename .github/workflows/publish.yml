@@ -1,0 +1,177 @@
+name: Publish Flatstore
+
+# Runs on every commit pushed to main, which includes merged pull requests and
+# daily submodule pointer updates. The workflow:
+#   1. Restores the signed OSTree repo/ from R2 (repo/ is gitignored).
+#   2. Builds newly added app manifests with flatpak-builder (if any).
+#   3. Signs all refs + summary, regenerates the website catalog, stages the site.
+#   4. Uploads the signed repo (website + Flatpak repo) back to R2.
+#
+# PRs themselves never get secrets: `push` on main only runs on reviewed commits.
+# Because the build step executes manifest commands with the signing key loaded,
+# keep main protected so only reviewed manifests can be merged.
+#
+# Setup (Settings -> Secrets and variables -> Actions):
+#   Secrets:
+#     R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET,
+#     GPG_PRIVATE_KEY (armored secret key),
+#     GPG_PASSPHRASE (only if GPG_PRIVATE_KEY is passphrase-protected)
+#   Variables:
+#     GPG_KEY_ID (e.g. DFF38A9A74FD3A8F),
+#     R2_PUBLIC_URL (e.g. https://flatstore.purplecontroller.com),
+#     AUTO_COMMIT_SITE (optional: "true" to commit regenerated site/ files)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: Optional app ID to force-build (e.g. com.example.MyApp)
+        required: false
+        type: string
+
+concurrency:
+  group: publish-flatstore
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      FLATPAK_BUILDER_JOBS: "4"
+      FLATPAK_BUILDER_USER_INSTALL: "1"
+      GPG_KEY_ID: ${{ vars.GPG_KEY_ID }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - name: Check out reviewed main branch
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install Flatpak, OSTree, GPG and rclone
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder ostree ccache gnupg
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+      - name: Import GPG signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          : "${GPG_KEY_ID:?Set the GPG_KEY_ID repository variable}"
+          : "${GPG_PRIVATE_KEY:?Set the GPG_PRIVATE_KEY repository secret}"
+          mkdir -p "$HOME/.gnupg"
+          chmod 700 "$HOME/.gnupg"
+          cat > "$HOME/.gnupg/gpg-agent.conf" <<'EOF'
+          allow-loopback-pinentry
+          default-cache-ttl 28800
+          max-cache-ttl 28800
+          EOF
+          gpgconf --kill gpg-agent || true
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          if [ -n "${GPG_PASSPHRASE:-}" ]; then
+            # Cache the passphrase in gpg-agent so ostree/flatpak can sign
+            # non-interactively in later steps.
+            echo "flatstore-ci" | gpg --batch --yes --pinentry-mode loopback \
+              --passphrase "$GPG_PASSPHRASE" --local-user "$GPG_KEY_ID" \
+              --sign --output /dev/null
+          elif ! echo "flatstore-ci" | gpg --batch --yes --local-user "$GPG_KEY_ID" \
+              --sign --output /dev/null 2>/dev/null; then
+            echo "ERROR: GPG_PRIVATE_KEY is passphrase-protected. Add the" >&2
+            echo "GPG_PASSPHRASE repository secret (or store a passphrase-free key)." >&2
+            exit 1
+          fi
+          gpg --list-secret-keys --keyid-format LONG "$GPG_KEY_ID"
+
+      - name: Detect newly added apps
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+          FORCE_APP_ID: ${{ inputs.app_id }}
+        run: python3 scripts/detect-added-apps.py "$BEFORE" HEAD
+
+      - name: Free runner disk space for builds
+        if: steps.changes.outputs.has_apps == 'true'
+        run: |
+          df -h /
+          sudo rm -rf \
+            /usr/local/lib/android \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /usr/share/swift \
+            /usr/share/miniconda \
+            /usr/local/share/powershell \
+            /usr/local/share/chromium
+          sudo apt-get clean
+          df -h /
+
+      - name: Restore existing repo from R2
+        run: ./scripts/sync-repo-from-r2.sh
+
+      - name: Validate manifests
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 scripts/validate_manifests.py apps
+
+      - name: Build newly added apps
+        if: steps.changes.outputs.has_apps == 'true'
+        env:
+          ADDED_APPS: ${{ steps.changes.outputs.apps }}
+        run: |
+          set -euo pipefail
+          mapfile -t APPS < <(python3 -c 'import json,sys; print("\n".join(json.loads(sys.argv[1])))' "$ADDED_APPS")
+          for app in "${APPS[@]}"; do
+            [ -n "$app" ] || continue
+            manifest=""
+            for ext in yml yaml json; do
+              if [ -f "apps/$app/$app.$ext" ]; then
+                manifest="apps/$app/$app.$ext"
+                break
+              fi
+            done
+            : "${manifest:?No manifest found for $app}"
+            ./scripts/build-app.sh "$manifest"
+          done
+
+      - name: Sign repository and verify signatures
+        run: |
+          ./scripts/sign-repo.sh "$GPG_KEY_ID"
+          ./scripts/verify-repo.sh "$GPG_KEY_ID"
+
+      - name: Regenerate catalog and stage website
+        run: |
+          python3 scripts/generate-catalog.py
+          ./scripts/stage-site.sh
+          ./scripts/generate-flatpakrepo.sh "$GPG_KEY_ID" \
+            "${R2_PUBLIC_URL:-https://flatstore.purplecontroller.com}"
+
+      - name: Upload signed repo to R2
+        run: ./scripts/upload-r2.sh
+
+      - name: Commit updated site files
+        if: vars.AUTO_COMMIT_SITE == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/
+          if git diff --cached --quiet; then
+            echo "No site changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish site catalog update [skip ci]"
+          git push origin HEAD:main
