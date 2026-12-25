@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:05:54Z",
+  "generated_at": "2026-12-25T16:55:34Z",
   "source": {
     "ostree_repo": "repo",
     "appstream_ref": "appstream/x86_64"
@@ -290,6 +290,268 @@
       "featured_rank": null,
       "added": "2026-08-20",
       "updated": "2026-08-20",
+      "downloads": 0
+    },
+    {
+      "id": "com.heroicgameslauncher.hgl",
+      "name": "Heroic",
+      "summary": "Play Epic, GOG and Amazon Games",
+      "description_html": "\n      <p>Heroic is an Open Source Games Launcher. Right now it supports launching games from the Epic\n      Games Store using Legendary, GOG Games using our custom implementation with gogdl and Amazon Games\n      using Nile.</p>\n      <p>Main Features:</p>\n      <ul>\n        <li>Have access to your Epic, GOG and Amazon Games in a intuitive User Interface.</li>\n        <li>Add Games outside GOG, Amazon or Epic Games Store native or not. Even Browser apps are supported</li>\n        <li>A Download queue to download multiple games at once.</li>\n        <li>Install and launch your Windows Games using Wine or Proton. Or Launch your Native GOG Games.</li>\n        <li>Cloud Saves support for GOG and Epic Games.</li>\n        <li>Import Games installed through the Epic Store or GOG Galaxy.</li>\n        <li>Verify and Repair corrupted installations or even move your installation to different folders.</li>\n        <li>Integrated Proton/Wine Manager for easy installation of new and updated ones</li>\n        <li>Integrated Winetricks</li>\n        <li>Support for install and uninstall of Games DLCs</li>\n        <li>Access the Epic and GOG store and also Heroic Wiki directly from the App.</li>\n        <li>Check Metacritic, IGCB or OpenCritic score for the game.</li>\n        <li>And many more features</li>\n      </ul>\n      <p>Current Limitations on the Flatpak:</p>\n      <ul>\n        <li>Due to issues with controller on SteamDeck Gaming Mode Heroic uses Flatpak Runtime 23.08\n        on stable branch. If you need runtime 24.08 to have HDR support and more please use the beta\n        branch of flathub.</li>\n        <li>Heroic will not find or use Wine and Proton Flatpak versions. At least for now.</li>\n        <li>For now would be better to use the Built-in Wine Manager to download and install Wine and\n        Proton Versions.</li>\n        <li>It should find Proton from the Steam folder for both Steam Flatpak and non-Flatpak if they\n        are on installed on the library inside your $HOME folder</li>\n        <li>Heroic cannot access /usr/bin so it won&#x27;t be able to find any wine or proton isntalled there\n        for now.</li>\n      </ul>\n    ",
+      "developer": "Heroic Games Launcher",
+      "license": "GPL-3.0",
+      "categories": [
+        "Game",
+        "PackageManager"
+      ],
+      "urls": {
+        "homepage": "https://heroicgameslauncher.com",
+        "bugtracker": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues",
+        "help": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki",
+        "donation": "https://ko-fi.com/heroicgames",
+        "translate": "https://hosted.weblate.org/projects/heroic-games-launcher",
+        "vcs-browser": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher"
+      },
+      "icon": "icons/128x128/com.heroicgameslauncher.hgl.png",
+      "metadata": "metadata/com.heroicgameslauncher.hgl.appdata.xml",
+      "screenshots": [
+        {
+          "url": "https://github.com/user-attachments/assets/ec391f3e-9820-4c31-9909-f298965b8003",
+          "width": 2000,
+          "height": 1400,
+          "type": "default"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/c46cbbec-ff2e-4378-88d6-25c6d8651c39",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/84d800de-51f5-44d1-9530-0d529613714f",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/8c4f0f79-ec45-4f48-a947-8d250204ad60",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/b99f0482-953f-4528-a432-10aded523bb4",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/8c2e6c44-68ef-42cc-9dc1-ddec6989a8b2",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/5f10d3f1-a918-411c-93b9-48a9f67fb5fd",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/3c61fe93-a1a3-45fb-86ec-e87cfe3c290a",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/40b8f9e0-36cc-491a-9745-e3693c2f9af0",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/14a2346c-fcad-479f-bddb-45b740a97a39",
+          "width": 2000,
+          "height": 1400,
+          "type": ""
+        }
+      ],
+      "releases": [
+        {
+          "version": "v2.22.4",
+          "date": "2026-10-15",
+          "type": "stable",
+          "description_html": "\n          <p>General</p>\n          <ul>\n            <li>fix: Don&#x27;t try to `chmod` native Linux/macOS binaries on exit</li>\n            <li>Add support for building ARM64 flatpak</li>\n            <li>[FIX] Unset custom user agent to fix GOG login cloudflare check</li>\n            <li>fix: Don&#x27;t trust `isUmuSupported`&#x27;s return value if we&#x27;re running a native game</li>\n            <li>[i18n] Updated Translations</li>\n          </ul>\n        "
+        }
+      ],
+      "content_rating": {
+        "violence-cartoon": "moderate",
+        "violence-fantasy": "moderate",
+        "violence-realistic": "moderate",
+        "violence-bloodshed": "moderate",
+        "money-purchasing": "intense"
+      },
+      "rating_source": "publisher",
+      "default_age": "",
+      "bundle": {
+        "ref": "app/com.heroicgameslauncher.hgl/x86_64/stable",
+        "runtime": "org.freedesktop.Platform/x86_64/26.08",
+        "sdk": "org.freedesktop.Sdk/x86_64/26.08"
+      },
+      "permissions": [
+        {
+          "flag": "--allow=devel",
+          "description": "Requests an additional Flatpak permission: --allow=devel"
+        },
+        {
+          "flag": "--allow=multiarch",
+          "description": "Requests an additional Flatpak permission: --allow=multiarch"
+        },
+        {
+          "flag": "--allow=bluetooth",
+          "description": "Requests an additional Flatpak permission: --allow=bluetooth"
+        },
+        {
+          "flag": "--allow=per-app-dev-shm",
+          "description": "Requests an additional Flatpak permission: --allow=per-app-dev-shm"
+        },
+        {
+          "flag": "--device=all",
+          "description": "Access to the host all device subsystem."
+        },
+        {
+          "flag": "--filesystem=~/.local/share/lutris:rw",
+          "description": "Access to the filesystem path: ~/.local/share/lutris:rw."
+        },
+        {
+          "flag": "--filesystem=~/.steam/steam:rw",
+          "description": "Access to the filesystem path: ~/.steam/steam:rw."
+        },
+        {
+          "flag": "--filesystem=~/.local/share/applications:rw",
+          "description": "Access to the filesystem path: ~/.local/share/applications:rw."
+        },
+        {
+          "flag": "--filesystem=~/.steam:rw",
+          "description": "Access to the filesystem path: ~/.steam:rw."
+        },
+        {
+          "flag": "--filesystem=~/Games/Heroic:create",
+          "description": "Access to the filesystem path: ~/Games/Heroic:create."
+        },
+        {
+          "flag": "--filesystem=~/.var/app/com.valvesoftware.Steam:rw",
+          "description": "Access to the filesystem path: ~/.var/app/com.valvesoftware.Steam:rw."
+        },
+        {
+          "flag": "--filesystem=xdg-documents",
+          "description": "Access to the filesystem path: xdg-documents."
+        },
+        {
+          "flag": "--filesystem=xdg-desktop",
+          "description": "Access to the filesystem path: xdg-desktop."
+        },
+        {
+          "flag": "--filesystem=xdg-run/gamescope-0:rw",
+          "description": "Access to the filesystem path: xdg-run/gamescope-0:rw."
+        },
+        {
+          "flag": "--filesystem=/run/media",
+          "description": "Access to the filesystem path: /run/media."
+        },
+        {
+          "flag": "--filesystem=/mnt",
+          "description": "Access to the filesystem path: /mnt."
+        },
+        {
+          "flag": "--filesystem=/media",
+          "description": "Access to the filesystem path: /media."
+        },
+        {
+          "flag": "--filesystem=/run/udev:ro",
+          "description": "Access to the filesystem path: /run/udev:ro."
+        },
+        {
+          "flag": "--filesystem=xdg-run/app/com.discordapp.Discord:create",
+          "description": "Access to the filesystem path: xdg-run/app/com.discordapp.Discord:create."
+        },
+        {
+          "flag": "--filesystem=xdg-data/umu:create",
+          "description": "Access to the filesystem path: xdg-data/umu:create."
+        },
+        {
+          "flag": "--filesystem=xdg-config/MangoHud:ro",
+          "description": "Access to the filesystem path: xdg-config/MangoHud:ro."
+        },
+        {
+          "flag": "--persist=.",
+          "description": "Requests an additional Flatpak permission: --persist=."
+        },
+        {
+          "flag": "--share=ipc",
+          "description": "Access to inter-process communication (IPC)."
+        },
+        {
+          "flag": "--share=network",
+          "description": "Shares the host network namespace with the sandbox."
+        },
+        {
+          "flag": "--socket=x11",
+          "description": "Access to the X11 display server."
+        },
+        {
+          "flag": "--socket=wayland",
+          "description": "Access to the Wayland display server."
+        },
+        {
+          "flag": "--socket=pulseaudio",
+          "description": "Access to audio through PulseAudio."
+        },
+        {
+          "flag": "--talk-name=org.kde.StatusNotifierWatcher",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.kde.StatusNotifierWatcher"
+        },
+        {
+          "flag": "--talk-name=com.canonical.Unity",
+          "description": "Requests an additional Flatpak permission: --talk-name=com.canonical.Unity"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.ScreenSaver",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.ScreenSaver"
+        },
+        {
+          "flag": "--system-talk-name=org.freedesktop.UDisks2",
+          "description": "Requests an additional Flatpak permission: --system-talk-name=org.freedesktop.UDisks2"
+        },
+        {
+          "flag": "--talk-name=org.gnome.SettingsDaemon.MediaKeys",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.gnome.SettingsDaemon.MediaKeys"
+        },
+        {
+          "flag": "--system-talk-name=org.freedesktop.UDisks2",
+          "description": "Requests an additional Flatpak permission: --system-talk-name=org.freedesktop.UDisks2"
+        },
+        {
+          "flag": "--talk-name=org.kde.StatusNotifierWatcher",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.kde.StatusNotifierWatcher"
+        },
+        {
+          "flag": "--system-talk-name=org.freedesktop.UPower",
+          "description": "Requests an additional Flatpak permission: --system-talk-name=org.freedesktop.UPower"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.PowerManagement",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.PowerManagement"
+        },
+        {
+          "flag": "--talk-name=org.freedesktop.Notifications",
+          "description": "Requests an additional Flatpak permission: --talk-name=org.freedesktop.Notifications"
+        }
+      ],
+      "featured": false,
+      "community": false,
+      "featured_rank": null,
+      "added": "2026-10-15",
+      "updated": "2026-10-15",
       "downloads": 0
     }
   ]
