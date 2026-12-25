@@ -4,7 +4,7 @@
 # This does not replace a real client test (`flatpak remote-ls` / install), but
 # it catches the common mistakes we hit while building v0.1:
 #   - missing summary.sig / summary.idx.sig
-#   - unsigned summary
+#   - unsigned or wrongly signed summary
 #   - missing commit signatures (*.commitmeta) for app/appstream refs
 #
 # Usage:
@@ -23,9 +23,8 @@ if [ -z "$KEY_ID" ]; then
   exit 2
 fi
 
-# `ostree summary -v` prints only the 16-character key ID, so accept either a
-# short key ID or a full 40-character fingerprint by normalizing to the last 16
-# hex characters (the key ID).
+# Normalize to the last 16 hex characters (the key ID), so both short key IDs
+# and full 40-character fingerprints work.
 KEY_HEX="$(printf '%s' "$KEY_ID" | tr -cd '[:xdigit:]' | tr '[:lower:]' '[:upper:]')"
 KEY_SHORT="${KEY_HEX: -16}"
 if [ "${#KEY_SHORT}" -ne 16 ]; then
@@ -40,10 +39,31 @@ fi
 
 failures=0
 
+# OSTree stores detached GPG signatures in an "ostree.gpgsigs" metadata
+# container (16-byte magic header followed by the OpenPGP signature bytes).
+# `ostree summary -v` only prints signature details on newer libostree, so
+# check the actual detached signatures with gpg instead of relying on it.
+verify_sig() {
+  local sig="$1" data="$2" label="$3"
+  local tmp
+  tmp="$(mktemp)"
+  tail -c +17 "$sig" > "$tmp"
+  local out
+  out="$(gpg --batch --verify "$tmp" "$data" 2>&1 || true)"
+  rm -f "$tmp"
+  if grep -q "Good signature" <<<"$out" && grep -q "$KEY_SHORT" <<<"$out"; then
+    echo "    OK: $label signed by $KEY_SHORT"
+  else
+    echo "    ERROR: $label is not validly signed by $KEY_SHORT" >&2
+    tail -5 <<<"$out" >&2 || true
+    failures=$((failures + 1))
+  fi
+}
+
 echo "==> Checking summary signatures"
 for file in summary.sig summary.idx.sig; do
   if [ -f "$REPO_DIR/$file" ]; then
-    echo "    OK: $file exists"
+    verify_sig "$REPO_DIR/$file" "$REPO_DIR/${file%.sig}" "$file"
   else
     echo "    ERROR: $file is missing" >&2
     failures=$((failures + 1))
@@ -51,22 +71,13 @@ for file in summary.sig summary.idx.sig; do
 done
 
 summary_output="$(ostree --repo="$REPO_DIR" summary -v 2>&1 || true)"
-if ! grep -q "Found .* signature" <<<"$summary_output"; then
-  echo "==> ostree summary -v signature lines:" >&2
-  grep -iE 'signature|found|error|warning|gpg' <<<"$summary_output" | tail -12 >&2 || true
-fi
-if grep -q "Found .* signature" <<<"$summary_output"; then
-  echo "    OK: summary has a signature"
-else
-  echo "    ERROR: summary is unsigned" >&2
-  failures=$((failures + 1))
-fi
-
-if grep -q "$KEY_SHORT" <<<"$summary_output"; then
-  echo "    OK: summary signature uses key $KEY_SHORT"
-else
-  echo "    ERROR: summary signature was not made by key $KEY_SHORT" >&2
-  failures=$((failures + 1))
+summary_sigs="$(grep -E "Found .* signature" <<<"$summary_output" || true)"
+if [ -n "$summary_sigs" ]; then
+  echo "    $summary_sigs"
+  if ! grep -q "$KEY_SHORT" <<<"$summary_output"; then
+    echo "    ERROR: summary signature was not made by key $KEY_SHORT" >&2
+    failures=$((failures + 1))
+  fi
 fi
 
 echo "==> Checking commit signatures for every ref"
