@@ -22,6 +22,18 @@ source "$REPO_ROOT/scripts/r2-env.sh"
 REPO_DIR="${REPO_DIR:-repo}"
 mkdir -p "$REPO_DIR"
 
+# R2/S3 does not store empty directories, but OSTree expects these to exist
+# (otherwise `ostree refs` fails with "opendir(refs/remotes): No such file").
+mkdir -p \
+  "$REPO_DIR/refs/heads" \
+  "$REPO_DIR/refs/remotes" \
+  "$REPO_DIR/refs/mirrors" \
+  "$REPO_DIR/objects" \
+  "$REPO_DIR/state" \
+  "$REPO_DIR/tmp/cache" \
+  "$REPO_DIR/extensions" \
+  "$REPO_DIR/summaries"
+
 echo "==> Restoring $REPO_DIR/ from r2:$R2_BUCKET/"
 rclone copy "r2:$R2_BUCKET/" "$REPO_DIR/" \
   --checksum --fast-list --transfers 16 --checkers 32
