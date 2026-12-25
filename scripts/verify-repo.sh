@@ -51,6 +51,10 @@ for file in summary.sig summary.idx.sig; do
 done
 
 summary_output="$(ostree --repo="$REPO_DIR" summary -v 2>&1 || true)"
+if ! grep -q "Found .* signature" <<<"$summary_output"; then
+  echo "==> ostree summary -v signature lines:" >&2
+  grep -iE 'signature|found|error|warning|gpg' <<<"$summary_output" | tail -12 >&2 || true
+fi
 if grep -q "Found .* signature" <<<"$summary_output"; then
   echo "    OK: summary has a signature"
 else
