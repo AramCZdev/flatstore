@@ -51,7 +51,7 @@ Requesting extra permissions does **not** mean an app is malicious. But permissi
 
 ## Privacy
 
-The website uses no accounts, advertising trackers, or analytics cookies. Read the [privacy policy](site/privacy.html) for details on download counts and hosting logs.
+The website uses no accounts, advertising trackers, or analytics cookies. Read the [privacy policy](https://flatstore.purplecontroller.com/privacy.html) for details on download counts and hosting logs.
 
 ## Documentation
 
