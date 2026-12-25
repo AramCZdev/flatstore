@@ -41,7 +41,9 @@ permissions:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    # Ubuntu 26.04 ships a modern libostree/flatpak that understands the
+    # `ostree.gpgsig` summary signature format used by this repository.
+    runs-on: ubuntu-26.04
     timeout-minutes: 360
     env:
       FLATPAK_BUILDER_JOBS: "4"
@@ -65,6 +67,8 @@ jobs:
           sudo apt-get install -y flatpak flatpak-builder ostree ccache gnupg
           curl -fsSL https://rclone.org/install.sh | sudo bash
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          ostree --version | head -3
+          flatpak --version
 
       - name: Import GPG signing key
         env:
