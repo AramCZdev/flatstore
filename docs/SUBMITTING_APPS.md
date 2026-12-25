@@ -10,6 +10,15 @@ Flatstore accepts:
 - **Official apps** maintained by their original developers.
 - **Community-maintained Flatpak packages**, accepted only after manual review.
 
+### Maintainer/author verification
+
+If you select **"I am the owner/maintainer of this app"** in the PR template, verify ownership by publishing a plain-text file on your app's official website:
+
+- `https://<your-site>/.well-known/flatstore-verification`
+- Contents: your app ID only (reverse-DNS), for example `com.example.MyApp`
+
+If the file is missing, unreachable, or does not contain the matching app ID, the app will be listed as **community-maintained**.
+
 You should have:
 - a working Flatpak app or a clear, verifiable upstream source
 - the app's license and permission requirements documented

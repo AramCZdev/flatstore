@@ -1,6 +1,6 @@
 ## Summary
 
-Describe what this PR changes (new app or update — updates also require a PR and review; see [Submitting an app](../docs/SUBMITTING_APPS.md)).
+Describe what this PR changes (new app or update — updates also require a PR and review; see [Submitting an app](https://github.com/AramCZdev/flatstore/blob/main/docs/SUBMITTING_APPS.md)).
 
 
 <!-- Check [ ] with [X] -->
@@ -41,4 +41,11 @@ I confirm this submission is **not fully AI-generated** and I understand and tak
 <!-- Please only select one here -->
 - [ ] I am the owner/maintainer of this app
 - [ ] I am a contributor that got permission/the licence allowed me to redistribute
+
+If you selected **owner/maintainer**, verify ownership by creating this file on your app's official website:
+
+- `https://<your-site>/.well-known/flatstore-verification`
+- Contents: your app ID only (reverse-DNS), e.g. `com.example.MyApp`
+
+If you do not comply, the app will be marked as **community-maintained**.
 

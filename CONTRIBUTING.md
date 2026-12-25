@@ -7,6 +7,19 @@ Thank you for helping build Flatstore. Flatstore is an independent Flatpak repos
 - **Official apps** maintained by their original developers.
 - **Community-maintained Flatpak packages** (accepted only after manual review; never auto-published).
 
+## Maintainer/author verification
+
+If you select **"I am the owner/maintainer of this app"** in the PR template, you must verify ownership by publishing a plain-text file on your app's official website:
+
+- Path: `https://<your-site>/.well-known/flatstore-verification`
+- Contents: your app's Flatpak app ID only (reverse-DNS), for example:
+
+  ```text
+  com.example.MyApp
+  ```
+
+If the file is missing, unreachable, or does not contain the matching app ID, the app will be listed as **community-maintained**.
+
 ## How to propose an app
 
 For a complete walkthrough — app ID rules, manifest example, desktop/AppStream metadata, OARS age suitability, and validation — see [`docs/SUBMITTING_APPS.md`](docs/SUBMITTING_APPS.md).
