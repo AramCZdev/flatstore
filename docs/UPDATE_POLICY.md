@@ -18,6 +18,8 @@ There is currently **no automatic publishing** and **no PR-free publishing chann
 4. A maintainer reviews the diff, source origin, permissions, and metadata.
 5. After approval, a maintainer builds, signs, and publishes the updated app.
 
+You can also track an app's packaging in a **git submodule** under `apps/`, but this is **not recommended** and can make the review process stricter (pinned commit review, provenance, and update diff review). Submodule pointer bumps still follow review before any build/sign/publish.
+
 No application is published automatically. A passing CI check is validation, not approval.
 
 ## What reviewers check on updates

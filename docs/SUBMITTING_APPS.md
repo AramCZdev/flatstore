@@ -230,6 +230,8 @@ Fully AI-generated apps are not allowed: you must understand, review, and test w
 
 Updates follow the **same PR and review process** as new submissions. Bump the version, update release URLs/checksums and AppStream `<releases>`, run the validator, and open a PR explaining what changed. See [`UPDATE_POLICY.md`](UPDATE_POLICY.md).
 
+You can also use a **git submodule** under `apps/` to track an upstream packaging repo, but this is **not recommended** and can make the review process stricter (maintainers will review the exact upstream diff, provenance, and pinning). It does not bypass PR/review or publishing.
+
 After the PR is merged, a maintainer still has to rebuild, re-sign, and upload the Flatpak repo before users get the update (see [Maintenance](MAINTENANCE.md)).
 
 ## Common reasons for rejection
