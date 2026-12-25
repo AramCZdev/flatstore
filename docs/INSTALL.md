@@ -18,12 +18,6 @@ flatpak --version
 flatpak remote-add --if-not-exists flatstore https://flatstore.purplecontroller.com/flatstore.flatpakrepo
 ```
 
-If you already added Flatstore before it moved to `flatstore.purplecontroller.com`, update the existing system remote (the `--if-not-exists` command above does not change an existing remote's URL):
-
-```bash
-sudo flatpak remote-modify --system --url=https://flatstore.purplecontroller.com flatstore
-```
-
 The `.flatpakrepo` file and the signed repository are served from Cloudflare R2 at `https://flatstore.purplecontroller.com`. It is a small INI-style config that tells Flatpak:
 - the remote name/title
 - the repository `Url` (`https://flatstore.purplecontroller.com`)
