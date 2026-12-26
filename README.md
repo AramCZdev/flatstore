@@ -62,7 +62,7 @@ The website uses no accounts, advertising trackers, or analytics cookies. Read t
 - [Security policy](SECURITY.md)
 - [App update policy](docs/UPDATE_POLICY.md)
 - [Maintenance guide](docs/MAINTENANCE.md)
-- [Hosting](docs/HOSTING_RENDER.md)
+- [Hosting](docs/HOSTING.md)
 
 ## License
 
